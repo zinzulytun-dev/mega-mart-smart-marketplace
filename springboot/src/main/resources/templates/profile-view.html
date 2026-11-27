@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth"
+      lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body class="bg-background text-on-surface min-h-screen">
+
+<!-- NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-7xl mx-auto
+                 px-4 sm:px-6 lg:px-8
+                 pt-28 pb-20">
+
+
+        <!-- PROFILE HEADER -->
+        <section class="bg-white
+                        rounded-3xl
+                        border border-outline-variant
+                        shadow-sm
+                        p-6 sm:p-8">
+
+            <div class="flex flex-col sm:flex-row
+                        items-center sm:items-start
+                        gap-6">
+
+
+                <!-- PROFILE PHOTO -->
+                <div class="w-28 h-28
+                            rounded-full
+                            overflow-hidden
+                            border-4 border-primary
+                            bg-surface-container
+                            shrink-0">
+
+                    <img
+                        th:if="${profileUser.profilePhoto != null
+                                and !profileUser.profilePhoto.isEmpty()}"
+                        th:src="${profileUser.profilePhoto}"
+                        th:alt="${profileUser.fullName}"
+                        class="w-full h-full object-cover">
+
+                    <div
+                        th:unless="${profileUser.profilePhoto != null
+                                    and !profileUser.profilePhoto.isEmpty()}"
+                        class="w-full h-full
+                               flex items-center
+                               justify-center">
+
+                        <span class="material-symbols-outlined
+                                     text-6xl
+                                     text-on-surface-variant/40">
+                            person
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE INFO -->
+                <div class="flex-1
+                            text-center sm:text-left">
+
+                    <div class="flex flex-col
+                                sm:flex-row
+                                sm:items-center
+                                gap-2">
+
+                        <h1
+                            class="text-3xl
+                                   font-black
+                                   text-[#123C32]"
+                            th:text="${profileUser.fullName}">
+                            Seller Name
+                        </h1>
+
+                        <span
+                            class="w-fit mx-auto sm:mx-0
+                                   px-3 py-1
+                                   rounded-full
+                                   bg-primary/10
+                                   text-primary
+                                   text-xs
+                                   font-bold"
+                            th:text="${profileUser.role}">
+                            SELLER
+                        </span>
+
+                    </div>
+
+
+                    <p class="mt-2
+                              text-sm
+                              text-on-surface-variant">
+
+                        Explore products from this seller.
+
+                    </p>
+
+
+                    <!-- STATS -->
+                    <div class="flex justify-center
+                                sm:justify-start
+                                gap-8 mt-6">
+
+                        <div>
+
+                            <p
+                                class="text-xl font-black
+                                       text-[#123C32]"
+                                th:text="${posts.size()}">
+                                0
+                            </p>
+
+                            <p class="text-xs
+                                      text-on-surface-variant">
+                                Products
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS HEADER -->
+        <section class="mt-8">
+
+            <div class="flex items-end
+                        justify-between mb-6">
+
+                <div>
+
+                    <p class="text-xs font-bold
+                              uppercase
+                              tracking-[0.18em]
+                              text-primary">
+                        Seller Products
+                    </p>
+
+                    <h2 class="mt-1
+                               text-2xl
+                               font-black
+                               text-[#123C32]">
+                        Products
+                    </h2>
+
+                    <p class="mt-1 text-sm
+                              text-on-surface-variant">
+                        Shop products from this seller.
+                    </p>
+
+                </div>
+
+                <span
+                    class="text-sm
+                           text-on-surface-variant"
+                    th:text="${posts.size() + ' products'}">
+                    0 products
+                </span>
+
+            </div>
+
+
+            <!-- NO PRODUCTS -->
+            <div
+                th:if="${#lists.isEmpty(posts)}"
+                class="bg-white
+                       rounded-3xl
+                       border border-outline-variant
+                       shadow-sm
+                       py-20
+                       text-center">
+
+                <span class="material-symbols-outlined
+                             text-6xl
+                             text-on-surface-variant/30">
+                    inventory_2
+                </span>
+
+                <h3 class="mt-4
+                           text-xl
+                           font-black
+                           text-[#123C32]">
+                    No products yet
+                </h3>
+
+                <p class="mt-2
+                          text-sm
+                          text-on-surface-variant">
+                    This seller has not posted any products yet.
+                </p>
+
+            </div>
+
+
+            <!-- PRODUCT GRID -->
+            <div
+                th:if="${!#lists.isEmpty(posts)}"
+                class="grid
+                       grid-cols-1
+                       sm:grid-cols-2
+                       lg:grid-cols-3
+                       gap-6">
+
+
+                <!-- PRODUCT -->
+                <article
+                    th:each="product : ${posts}"
+                    class="bg-white
+                           rounded-3xl
+                           border border-outline-variant
+                           overflow-hidden
+                           shadow-sm
+                           hover:shadow-lg
+                           transition">
+
+
+                    <!-- IMAGE -->
+                    <a
+                        th:href="@{/products/{id}(id=${product.productId})}"
+                        class="block">
+
+                        <div
+                            class="relative
+                                   aspect-square
+                                   bg-surface-container-low
+                                   overflow-hidden">
+
+                            <img
+                                th:if="${product.images != null
+                                        and !product.images.isEmpty()}"
+                                th:src="${product.images[0].imageUrl}"
+                                th:alt="${product.productName}"
+                                class="w-full h-full
+                                       object-cover
+                                       hover:scale-105
+                                       transition duration-300">
+
+                            <div
+                                th:unless="${product.images != null
+                                            and !product.images.isEmpty()}"
+                                class="w-full h-full
+                                       flex items-center
+                                       justify-center">
+
+                                <span
+                                    class="material-symbols-outlined
+                                           text-6xl
+                                           text-on-surface-variant/30">
+                                    image
+                                </span>
+
+                            </div>
+
+
+                            <!-- STATUS -->
+                            <span
+                                class="absolute
+                                       top-4 left-4
+                                       bg-primary
+                                       text-white
+                                       px-3 py-1.5
+                                       rounded-full
+                                       text-xs
+                                       font-bold"
+                                th:text="${product.status}">
+                                IN_STOCK
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- PRODUCT INFO -->
+                    <div class="p-5">
+
+
+                        <!-- NAME -->
+                        <h3
+                            class="text-lg
+                                   font-black
+                                   text-[#123C32]
+                                   truncate"
+                            th:text="${product.productName}">
+                            Product Name
+                        </h3>
+
+
+                        <!-- PRICE -->
+                        <p class="mt-1
+                                  text-primary
+                                  font-black
+                                  text-xl">
+
+                            <span
+                                th:text="${#numbers.formatDecimal(
+                                    product.price,
+                                    0,
+                                    'COMMA',
+                                    0,
+                                    'POINT'
+                                )}">
+                                0
+                            </span>
+
+                            <span class="text-sm">
+                                MMK
+                            </span>
+
+                        </p>
+
+
+                        <!-- QUANTITY -->
+                        <p class="mt-1
+                                  text-xs
+                                  text-on-surface-variant">
+
+                            <span th:text="${product.quantity}">
+                                0
+                            </span>
+
+                            <span th:text="${product.unit}">
+                                KG
+                            </span>
+
+                            available
+
+                        </p>
+
+
+                        <!-- ACTIONS -->
+                        <div class="flex gap-2 mt-5">
+
+
+                            <!-- VIEW -->
+                            <a
+                                th:href="@{/products/{id}(id=${product.productId})}"
+                                class="flex-1
+                                       inline-flex
+                                       items-center
+                                       justify-center
+                                       gap-1.5
+                                       px-3 py-2.5
+                                       rounded-xl
+                                       border
+                                       border-primary
+                                       text-primary
+                                       text-sm
+                                       font-bold
+                                       hover:bg-primary
+                                       hover:text-white
+                                       transition">
+
+                                <span class="material-symbols-outlined text-lg">
+                                    visibility
+                                </span>
+
+                                View
+
+                            </a>
+
+
+                            <!-- ADD -->
+                            <button
+                                type="button"
+                                th:data-product-id="${product.productId}"
+                                onclick="addToCart(this)"
+                                class="flex-1
+                                       inline-flex
+                                       items-center
+                                       justify-center
+                                       gap-1.5
+                                       px-3 py-2.5
+                                       rounded-xl
+                                       bg-primary
+                                       text-white
+                                       text-sm
+                                       font-bold
+                                       hover:opacity-90
+                                       transition">
+
+                                <span class="material-symbols-outlined text-lg">
+                                    shopping_cart
+                                </span>
+
+                                Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- FOOTER -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- CART TOAST -->
+<div
+    id="cart-toast"
+    class="fixed inset-0
+           hidden
+           items-center
+           justify-center
+           bg-black/40
+           z-50
+           px-4">
+
+    <div class="bg-white
+                rounded-3xl
+                shadow-2xl
+                w-full max-w-sm
+                p-7
+                text-center">
+
+        <div class="w-14 h-14
+                    mx-auto
+                    rounded-full
+                    bg-green-50
+                    flex items-center
+                    justify-center">
+
+            <span class="material-symbols-outlined
+                         text-green-600
+                         text-3xl">
+                check_circle
+            </span>
+
+        </div>
+
+        <h2 class="text-xl
+                   font-black
+                   text-[#123C32]
+                   mt-4">
+            Added to Cart!
+        </h2>
+
+        <p class="text-sm
+                  text-on-surface-variant
+                  mt-2">
+            Product has been added successfully.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function addToCart(button) {
+
+    const productId =
+        button.getAttribute("data-product-id");
+
+    const csrfToken =
+        document.querySelector(
+            'meta[name="_csrf"]'
+        ).content;
+
+    const csrfHeader =
+        document.querySelector(
+            'meta[name="_csrf_header"]'
+        ).content;
+
+
+    fetch('/cart/add', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json',
+            [csrfHeader]: csrfToken
+        },
+
+        body: JSON.stringify({
+            productId: productId
+        })
+
+    })
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Failed to add product");
+        }
+
+        return response.json();
+
+    })
+    .then(data => {
+
+        const cartCount =
+            document.getElementById("cart-count");
+
+        if (cartCount) {
+            cartCount.innerText = data.cartCount;
+        }
+
+        showCartToast();
+
+    })
+    .catch(error => {
+
+        console.error(error);
+
+    });
+
+}
+
+
+function showCartToast() {
+
+    const toast =
+        document.getElementById("cart-toast");
+
+    toast.classList.remove("hidden");
+    toast.classList.add("flex");
+
+    setTimeout(() => {
+
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+
+    }, 1800);
+
+}
+
+</script>
+
+
+</body>
+</html>

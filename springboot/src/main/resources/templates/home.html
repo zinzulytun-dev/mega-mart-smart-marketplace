@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+
+
+<!-- head bar -->
+<div th:replace="~{fragments/head :: head}"></div>
+
+
+<body>
+<!-- nav bar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="flex">
+<!-- SideNavBar (Hidden on Mobile) -->
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<!-- Main Content Canvas -->
+<main class="flex-grow min-w-0">
+<!-- Hero Banner Section -->
+<section class="px-4 md:px-container-padding-desktop py-stack-md">
+
+    <div class="relative w-full h-64 md:h-80 rounded-3xl overflow-hidden
+                bg-primary-container/20 border border-outline-variant group">
+
+        <!-- Banner Background -->
+        <div class="absolute inset-0 z-0">
+
+            <img
+                src="https://d6qyz3em3b312.cloudfront.net/upload/images/media/2019/05/29/shutterstock_500746483.2048x1024.jpg"
+                alt="Taunggyi"
+                class="w-full h-full object-cover">
+
+        </div>
+
+        <!-- Dark overlay -->
+        <div class="absolute inset-0 z-10 bg-black/45"></div>
+
+        <!-- Banner Content -->
+        <div class="absolute inset-0 z-20 p-8
+                    flex flex-col md:flex-row
+                    justify-between items-end md:items-center">
+
+            <div class="text-on-surface">
+
+                <!-- Weather -->
+                <div class="flex items-center gap-2 mb-2">
+
+                    <span id="weather-icon"
+                          class="material-symbols-outlined text-white text-3xl">
+                        partly_cloudy_day
+                    </span>
+
+                    <span class="font-headline-lg text-headline-lg-mobile text-white">
+                        <span th:text="${temperature}">22</span>°C Taunggyi
+                    </span>
+
+                </div>
+
+                <p id="weather-description"
+                   class="text-sm text-white/90 mb-3">
+                    Loading weather...
+                </p>
+
+                <!-- Main Heading -->
+                <h1 class="font-display-lg text-display-lg font-bold
+                           text-white max-w-lg mb-4
+                           drop-shadow-[0_3px_8px_rgba(0,0,0,0.7)]">
+                    The Freshness of Shan State, Delivered.
+                </h1>
+
+                <!-- Description -->
+                <p class="font-body-lg text-body-lg text-white/95
+                          max-w-sm leading-relaxed
+                          drop-shadow-[0_2px_5px_rgba(0,0,0,0.7)]">
+                    Shop from local vendors directly. Authentic products
+                    from the heart of Myanmar.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Category Chips Row -->
+<section class="px-4 md:px-container-padding-desktop py-stack-md">
+
+    <div class="flex items-center justify-between mb-4">
+
+        <h2 class="font-title-md text-title-md text-on-surface">
+            Browse by Category
+        </h2>
+
+        <a
+            href="/products"
+            class="text-primary font-bold text-xs hover:underline"
+        >
+            View All
+        </a>
+
+    </div>
+
+
+    <div class="flex gap-3 overflow-x-auto pb-4 hide-scrollbar">
+
+        <!-- All Products -->
+        <a
+            href="/products"
+            class="px-5 py-2.5 rounded-full border border-primary bg-primary text-white font-label-caps text-label-caps shrink-0 shadow-sm"
+        >
+            All
+        </a>
+
+
+        <!-- Database Categories -->
+        <a
+            th:each="category : ${categories}"
+            th:href="@{/products/category/{id}(id=${category.categoryId})}"
+            th:text="${category.categoryName}"
+            class="px-5 py-2.5 rounded-full border border-primary text-primary hover:bg-primary-fixed-dim/20 font-label-caps text-label-caps shrink-0 transition-colors"
+        >
+            Category
+        </a>
+
+    </div>
+
+</section>
+<!-- Section 1: Top Sales Near You -->
+<section class="px-4 md:px-container-padding-desktop py-stack-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="local_fire_department">local_fire_department</span>
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface">Top Sales Near You</h2>
+</div>
+<div class="bento-grid">
+
+    <!-- Dynamic Top Selling Products -->
+
+    <div
+        th:each="product : ${topSellingProducts}"
+        class="bg-white rounded-3xl p-4 card-pink-border transition-all hover:-translate-y-1 group"
+    >
+
+        <!-- Product Image -->
+
+        <div class="relative mb-4">
+
+            <img
+    th:if="${product.images != null and !product.images.isEmpty()}"
+    th:src="${product.images[0].imageUrl}"
+    class="w-full aspect-square object-cover rounded-2xl"
+    alt="Product Image"
+>
+
+            <!-- Image not available -->
+
+            <div
+                th:unless="${product.images != null and !product.images.isEmpty()}"
+                class="w-full aspect-square rounded-2xl bg-gray-100 flex items-center justify-center"
+            >
+                <span class="material-symbols-outlined text-4xl text-gray-400">
+                    image
+                </span>
+            </div>
+
+            <!-- Best Seller -->
+
+            <span
+                class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase"
+            >
+                Best Seller
+            </span>
+
+        </div>
+
+
+        <!-- Seller -->
+
+        <span
+            class="font-label-caps text-label-caps text-primary mb-1 block"
+            th:text="'VENDOR: ' + ${product.user.fullName}"
+        >
+            VENDOR
+        </span>
+
+
+        <!-- Product Name -->
+
+        <h3
+            class="font-title-md text-title-md mb-2"
+            th:text="${product.productName}"
+        >
+            Product Name
+        </h3>
+
+
+        <!-- Price + Cart -->
+
+        <div class="flex justify-between items-center">
+
+            <span
+                class="font-headline-lg-mobile text-primary"
+                th:text="${product.price + ' MMK'}"
+            >
+                0 MMK
+            </span>
+
+
+            <button
+    type="button"
+    class="add-to-cart-btn bg-primary-fixed text-primary p-2 rounded-xl hover:bg-primary hover:text-white transition-colors"
+    th:data-product-id="${product.productId}"
+>
+    <span
+        class="material-symbols-outlined"
+        data-icon="add_shopping_cart"
+    >
+        add_shopping_cart
+    </span>
+</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- No Top Selling Products -->
+
+    <div
+        th:if="${#lists.isEmpty(topSellingProducts)}"
+        class="col-span-full text-center py-10 text-on-surface-variant"
+    >
+        <span class="material-symbols-outlined text-4xl">
+            shopping_bag
+        </span>
+
+        <p class="mt-2">
+            No sales yet.
+        </p>
+    </div>
+
+</div>
+</section>
+<!-- Section 2: Discount Deals -->
+<!-- Section 2: Discount Deals -->
+<section class="px-4 md:px-container-padding-desktop py-stack-lg bg-primary-fixed/10">
+
+    <div class="flex items-center justify-between mb-6">
+
+        <div class="flex items-center gap-3">
+
+            <span class="material-symbols-outlined text-secondary">
+                percent
+            </span>
+
+            <h2 class="font-headline-lg text-headline-lg-mobile text-on-surface">
+                Discount Deals
+            </h2>
+
+        </div>
+
+        <div class="flex gap-2">
+
+            <span class="px-3 py-1 bg-white border border-primary-fixed rounded-full text-xs font-bold text-primary">
+                Special Deals
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Discount Products -->
+    <div class="flex gap-6 overflow-x-auto pb-6 hide-scrollbar">
+
+
+        <!-- Product Card -->
+        <div
+            th:each="product : ${discountProducts}"
+            class="w-72 shrink-0 bg-white rounded-3xl overflow-hidden card-pink-border flex flex-col"
+        >
+
+
+            <!-- Product Image -->
+            <div class="relative h-48">
+
+                <!-- Product has image -->
+                <img
+                    th:if="${product.images != null and !product.images.isEmpty()}"
+                    th:src="${product.images[0].imageUrl}"
+                    th:alt="${product.productName}"
+                    class="w-full h-full object-cover"
+                >
+
+                <!-- No image -->
+                <div
+                    th:if="${product.images == null or product.images.isEmpty()}"
+                    class="w-full h-full bg-primary-fixed/30 flex items-center justify-center"
+                >
+                    <span class="material-symbols-outlined text-5xl text-primary">
+                        image
+                    </span>
+                </div>
+
+
+                <!-- Discount badge -->
+                <div
+                    class="absolute top-3 right-3 bg-secondary text-white font-bold px-3 py-1 rounded-full text-sm"
+                >
+                    DISCOUNT
+                </div>
+
+            </div>
+
+
+            <!-- Product Information -->
+            <div class="p-4 flex-grow">
+
+                <h3
+                    class="font-title-md text-title-md mb-1"
+                    th:text="${product.productName}"
+                >
+                    Product Name
+                </h3>
+
+
+                <p
+                    class="text-xs text-on-surface-variant mb-3"
+                    th:text="${product.unit}"
+                >
+                    Unit
+                </p>
+
+
+                <div class="flex items-baseline gap-2">
+
+                    <span
+                        class="text-primary font-bold text-lg"
+                        th:text="${product.price + ' MMK'}"
+                    >
+                        0 MMK
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Add To Cart -->
+            <div class="px-4 pb-4">
+
+                <button
+                    type="button"
+                    th:attr="data-product-id=${product.productId}"
+                    onclick="addProductToCart(this)"
+                    class="w-full bg-primary text-white px-4 py-2.5 rounded-full font-bold font-label-caps text-label-caps hover:brightness-110 flex items-center justify-center gap-2 transition-all"
+                >
+
+                    <span class="material-symbols-outlined text-sm">
+                        shopping_cart
+                    </span>
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- No Discount Products -->
+        <div
+            th:if="${discountProducts == null or discountProducts.isEmpty()}"
+            class="w-full py-10 text-center"
+        >
+
+            <span class="material-symbols-outlined text-5xl text-on-surface-variant">
+                local_offer
+            </span>
+
+            <p class="mt-3 text-on-surface-variant">
+                No discount deals available right now.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Section 3: Latest Postings (Social Feed Style) -->
+<section class="max-w-3xl mx-auto px-4 py-stack-lg">
+
+    <div class="flex items-center gap-3 mb-8">
+
+        <span class="material-symbols-outlined text-primary">
+            dynamic_feed
+        </span>
+
+        <h2 class="font-headline-lg text-headline-lg-mobile text-on-surface">
+            Latest Postings
+        </h2>
+
+    </div>
+
+
+    <!-- Latest Products -->
+    <div
+        th:each="product : ${latestProducts}"
+        class="bg-white rounded-3xl p-6 card-pink-border mb-8 shadow-sm"
+    >
+
+        <!-- Seller Information -->
+        <div class="flex items-center justify-between mb-4">
+
+            <div class="flex items-center gap-3">
+
+                <!-- Seller Profile -->
+                <!-- Seller Photo -->
+
+                                <div class="w-11 h-11
+                                            rounded-full
+                                            overflow-hidden
+                                            border-2 border-primary
+                                            shrink-0">
+
+                                    <img
+                                        th:if="${product.user.profilePhoto != null
+                                                and !product.user.profilePhoto.isEmpty()}"
+
+                                        th:src="${product.user.profilePhoto}"
+
+                                        th:alt="${product.user.fullName}"
+
+                                        class="w-full h-full object-cover">
+
+
+                                    <img
+                                        th:unless="${product.user.profilePhoto != null
+                                                   and !product.user.profilePhoto.isEmpty()}"
+
+                                        src="/images/default-user.png"
+
+                                        th:alt="${product.user.fullName}"
+
+                                        class="w-full h-full object-cover">
+
+                                </div>
+
+
+                <div>
+
+                    <p
+                        class="font-title-md text-title-md text-on-surface leading-tight"
+                        th:text="${product.user.fullName}"
+                    >
+                        Seller Name
+                    </p>
+
+                    <p
+                        class="text-xs text-on-surface-variant"
+                        th:text="${#temporals.format(product.createdAt, 'dd MMM yyyy HH:mm')}"
+                    >
+                        Posted recently
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="material-symbols-outlined text-on-surface-variant"
+                type="button"
+            >
+                more_horiz
+            </button>
+
+        </div>
+
+
+        <!-- Description -->
+        <p
+            class="font-body-lg text-body-lg text-on-surface-variant mb-4"
+            th:if="${product.description != null}"
+            th:text="${product.description}"
+        >
+            Product description
+        </p>
+
+
+        <!-- Product Image -->
+        <div
+            class="rounded-2xl overflow-hidden mb-4 aspect-video"
+            th:if="${product.images != null and !product.images.isEmpty()}"
+        >
+
+            <img
+                th:src="${product.images[0].imageUrl}"
+                th:alt="${product.productName}"
+                class="w-full h-full object-cover"
+            >
+
+        </div>
+
+
+        <!-- Product Information -->
+        <div
+            class="flex items-center justify-between pt-4 border-t border-outline-variant"
+        >
+
+            <div>
+
+                <h3
+                    class="font-title-md text-title-md"
+                    th:text="${product.productName}"
+                >
+                    Product Name
+                </h3>
+
+
+                <div class="flex items-center gap-2 mt-1">
+
+                    <span
+                        class="text-primary font-bold text-xl"
+                        th:text="${product.price + ' MMK'}"
+                    >
+                        0 MMK
+                    </span>
+
+                    <span
+                        class="text-xs px-2 py-0.5 bg-primary-fixed-dim text-primary rounded-full"
+                        th:text="${product.unit}"
+                    >
+                        Unit
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Add To Cart -->
+            <button
+                type="button"
+                th:attr="data-product-id=${product.productId}"
+                onclick="addProductToCart(this)"
+                class="bg-primary text-white px-6 py-2.5 rounded-full font-bold font-label-caps text-label-caps hover:brightness-110 flex items-center gap-2 transition-all"
+            >
+
+                <span class="material-symbols-outlined text-sm">
+                    shopping_cart
+                </span>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- No Posts -->
+    <div
+        th:if="${latestProducts == null or latestProducts.isEmpty()}"
+        class="bg-white rounded-3xl p-10 text-center card-pink-border"
+    >
+
+        <span class="material-symbols-outlined text-5xl text-on-surface-variant">
+            dynamic_feed
+        </span>
+
+        <p class="mt-3 text-on-surface-variant">
+            No recent postings available.
+        </p>
+
+    </div>
+
+</section>
+</main>
+</div>
+
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- Bottom Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-white/90 backdrop-blur-md border-t border-outline-variant flex justify-around items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-[10px] font-bold">Explore</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<div class="w-10 h-10 -mt-6 bg-primary rounded-full flex items-center justify-center text-white shadow-lg border-4 border-white">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<span class="text-[10px] font-bold">Sell</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] font-bold">Cart</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interactions for interaction feedback
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('mousedown', () => {
+                elem.style.transform = 'scale(0.95)';
+            });
+            elem.addEventListener('mouseup', () => {
+                elem.style.transform = 'scale(1)';
+            });
+            elem.addEventListener('mouseleave', () => {
+                elem.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add to cart animation feedback
+        const addToCartBtns = document.querySelectorAll('[data-icon="add_shopping_cart"], [data-icon="shopping_cart"]');
+        addToCartBtns.forEach(btn => {
+            btn.parentElement.addEventListener('click', (e) => {
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-on-background text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-[100] animate-bounce';
+                toast.innerText = 'Added to Cart!';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            });
+        });
+    </script>
+   <script>
+const csrfToken =
+    document.querySelector('meta[name="_csrf"]').getAttribute("content");
+
+const csrfHeader =
+    document.querySelector('meta[name="_csrf_header"]').getAttribute("content");
+
+
+document.querySelectorAll(".add-to-cart-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const productId =
+            Number(this.dataset.productId);
+
+
+        fetch('/cart/add', {
+
+            method: 'POST',
+
+            headers: {
+
+                'Content-Type': 'application/json',
+
+                [csrfHeader]: csrfToken
+
+            },
+
+            body: JSON.stringify({
+
+                productId: productId
+
+            })
+
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            // Update navbar cart count
+            document.getElementById("cart-count").innerText =
+                data.cartCount;
+
+
+            // Success message
+            showCartToast(
+                "Added to cart successfully"
+            );
+
+        })
+
+        .catch(error => {
+
+            console.log(error);
+
+        });
+
+    });
+
+});
+
+function addProductToCart(button) {
+
+    const productId =
+        button.getAttribute("data-product-id");
+
+    if (!productId) {
+        console.log("Product ID not found");
+        return;
+    }
+
+
+    const csrfToken =
+        document.querySelector(
+            'meta[name="_csrf"]'
+        )?.getAttribute("content");
+
+    const csrfHeader =
+        document.querySelector(
+            'meta[name="_csrf_header"]'
+        )?.getAttribute("content");
+
+
+    fetch('/cart/add', {
+
+        method: 'POST',
+
+        headers: {
+
+            'Content-Type': 'application/json',
+
+            [csrfHeader]: csrfToken
+
+        },
+
+        body: JSON.stringify({
+
+            productId: productId
+
+        })
+
+    })
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error(
+                "Could not add product to cart"
+            );
+        }
+
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        // Update navbar cart count
+        const cartCount =
+            document.getElementById("cart-count");
+
+        if (cartCount) {
+
+            cartCount.innerText =
+                data.cartCount;
+
+        }
+
+
+        // Show success message
+        showCartToast(
+            "Added to cart successfully"
+        );
+
+    })
+
+    .catch(error => {
+
+        console.error(
+            "Add to cart error:",
+            error
+        );
+
+        showCartToast(
+            "Could not add to cart"
+        );
+
+    });
+
+}
+</script>
+<script th:inline="javascript">
+
+    const weatherCode = /*[[${weatherCode}]]*/ 0;
+    const isDay = /*[[${isDay}]]*/ 1;
+
+    const icon = document.getElementById("weather-icon");
+    const description = document.getElementById("weather-description");
+
+    function setWeather(code, day) {
+
+        let iconName = "partly_cloudy_day";
+        let text = "Partly cloudy";
+
+        if (code === 0) {
+            iconName = day ? "wb_sunny" : "nights_stay";
+            text = "Clear sky";
+
+        } else if (code === 1 || code === 2) {
+            iconName = day ? "partly_cloudy_day" : "partly_cloudy_night";
+            text = "Partly cloudy";
+
+        } else if (code === 3) {
+            iconName = "cloud";
+            text = "Overcast";
+
+        } else if (code === 45 || code === 48) {
+            iconName = "foggy";
+            text = "Foggy";
+
+        } else if (code >= 51 && code <= 57) {
+            iconName = "rainy";
+            text = "Drizzle";
+
+        } else if (code >= 61 && code <= 67) {
+            iconName = "rainy";
+            text = "Rain";
+
+        } else if (code >= 71 && code <= 77) {
+            iconName = "ac_unit";
+            text = "Snow";
+
+        } else if (code >= 80 && code <= 82) {
+            iconName = "rainy";
+            text = "Rain showers";
+
+        } else if (code >= 95) {
+            iconName = "thunderstorm";
+            text = "Thunderstorm";
+        }
+
+        icon.textContent = iconName;
+        description.textContent = text;
+    }
+
+    setWeather(weatherCode, isDay);
+
+</script>
+</body>
+</html>

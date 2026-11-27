@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html class="light" lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Head -->
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body class="font-body-lg text-on-surface">
+
+<!-- Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+
+<div class="flex">
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-container-padding-desktop py-stack-lg">
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg items-start">
+
+
+<!-- ===================================================== -->
+<!-- LEFT COLUMN -->
+<!-- ===================================================== -->
+
+<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-gutter border border-outline-variant">
+
+<!-- ===================================================== -->
+<!-- FORM HEADER -->
+<!-- ===================================================== -->
+
+<header class="flex justify-between items-center mb-stack-lg">
+
+<div class="flex items-center gap-stack-md">
+
+<!-- Profile Photo -->
+
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0">
+
+    <img
+        th:if="${user.profilePhoto != null and !user.profilePhoto.isEmpty()}"
+        th:src="${user.profilePhoto}"
+        th:alt="${user.fullName}"
+        class="w-full h-full object-cover">
+
+    <div
+        th:unless="${user.profilePhoto != null and !user.profilePhoto.isEmpty()}"
+        class="w-full h-full rounded-full flex items-center justify-center bg-gray-100">
+
+        <span class="material-symbols-outlined text-gray-400">
+            person
+        </span>
+
+    </div>
+
+</div>
+
+
+<div th:if="${user != null}">
+
+    <h3
+        class="font-title-md text-title-md text-on-surface"
+        th:text="${user.fullName}">
+        Daw Hla May
+    </h3>
+
+    <p
+        class="font-body-sm text-body-sm text-on-surface-variant"
+        th:text="${user.address}">
+        Myoma Zay Market, Taunggyi
+    </p>
+
+</div>
+
+</div>
+
+
+<span class="px-3 py-1 bg-secondary-fixed-dim/30 text-secondary font-label-caps text-label-caps rounded-full flex items-center gap-1">
+
+    <span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+
+    Posting Now
+
+</span>
+
+</header>
+
+
+<!-- ===================================================== -->
+<!-- PRODUCT FORM -->
+<!-- ===================================================== -->
+
+<form
+    th:action="@{/products/save}"
+    th:object="${product}"
+    method="post"
+    enctype="multipart/form-data"
+    class="space-y-stack-lg">
+
+
+<!-- ===================================================== -->
+<!-- CATEGORY -->
+<!-- ===================================================== -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 block">
+    Category Group
+</label>
+
+
+<!-- Selected category -->
+
+<input
+    type="hidden"
+    id="categoryId"
+    th:field="*{category.categoryId}">
+
+
+<input
+    type="hidden"
+    id="categoryName">
+
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+
+<button
+    th:each="cat : ${categories}"
+    type="button"
+    class="category-btn border border-outline-variant hover:border-primary p-3 rounded-lg flex flex-col items-center gap-1 transition-all"
+    th:data-id="${cat.categoryId}">
+
+<span
+    class="material-symbols-outlined"
+    th:text="${cat.categoryName == 'Vegetable' ? 'eco' :
+              cat.categoryName == 'Fruit' ? 'nutrition' :
+              cat.categoryName == 'Meat' ? 'lunch_dining' :
+              cat.categoryName == 'Fish' ? 'set_meal' :
+              cat.categoryName == 'Food' ? 'restaurant' :
+              cat.categoryName == 'Clothes' ? 'checkroom' :
+              cat.categoryName == 'Jewelry' ? 'diamond' :
+              cat.categoryName == 'Tools' ? 'construction' :
+              cat.categoryName == 'Seeds' ? 'grass' :
+              cat.categoryName == 'Fertilizer' ? 'compost' :
+              cat.categoryName == 'Flower' ? 'local_florist' :
+              cat.categoryName == 'Medicine' ? 'medication' :
+              cat.categoryName == 'Supermarket' ? 'shopping_cart' :
+              cat.categoryName == 'Electronics' ? 'devices' :
+              cat.categoryName == 'Furniture' ? 'chair' :
+              cat.categoryName == 'Liquor' ? 'wine_bar' :
+              cat.categoryName == 'Mobile Phone' ? 'smartphone' :
+              cat.categoryName == 'Perfume' ? 'spa' :
+              cat.categoryName == 'Shoe' ? 'footprint' :
+              cat.categoryName == 'Stationery' ? 'edit' :
+              'category'}">
+</span>
+
+<span
+    class="text-xs font-medium text-on-surface-variant"
+    th:text="${cat.categoryName}">
+</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- IMAGE UPLOAD -->
+<!-- ===================================================== -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-2 block">
+    Product Images
+</label>
+
+
+<label
+    for="imageUpload"
+    class="pink-dashed rounded-xl h-48 flex flex-col items-center justify-center bg-surface-container-low hover:bg-primary-fixed/10 transition-colors cursor-pointer">
+
+<span class="material-symbols-outlined text-primary text-4xl mb-2">
+    add_a_photo
+</span>
+
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+    Drag and drop or click to upload
+</p>
+
+<p class="text-[10px] text-outline font-label-caps mt-1">
+    PNG, JPG up to 10MB
+</p>
+
+<input
+    id="imageUpload"
+    type="file"
+    name="image"
+    accept="image/png,image/jpeg"
+    class="hidden">
+
+</label>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PRODUCT DETAILS -->
+<!-- ===================================================== -->
+
+<div class="space-y-stack-md">
+
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Product Title
+</label>
+
+<input
+    id="productName"
+    th:field="*{productName}"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 focus:ring-primary focus:border-primary text-body-lg font-body-lg"
+    placeholder="e.g. Fresh Shan Highlands Avocados"
+    type="text">
+
+</div>
+
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Description
+</label>
+
+<textarea
+    id="description"
+    th:field="*{description}"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 focus:ring-primary focus:border-primary text-body-lg font-body-lg"
+    rows="4"
+    placeholder="Tell your customers about the product..."></textarea>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PRICING & INVENTORY -->
+<!-- ===================================================== -->
+
+<!-- Pricing & Inventory -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+
+    <!-- Price -->
+    <div>
+        <label
+            class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+            Price (MMK)
+        </label>
+
+        <div class="relative">
+            <input
+                id="price"
+                th:field="*{price}"
+                class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 pr-16 focus:ring-primary focus:border-primary text-body-lg font-body-lg"
+                type="number"
+                step="100"
+                min="0"
+                placeholder="0">
+
+            <span
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">
+                MMK
+            </span>
+        </div>
+    </div>
+
+    <!-- Initial Quantity -->
+    <div>
+        <label
+            class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+            Initial Quantity
+        </label>
+
+        <input
+            id="quantity"
+            th:field="*{quantity}"
+            class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 focus:ring-primary focus:border-primary text-body-lg font-body-lg"
+            type="number"
+            min="1"
+            placeholder="0">
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- UNIT -->
+<!-- ===================================================== -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Unit
+</label>
+
+<select
+    id="unit"
+    th:field="*{unit}"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3">
+
+<option value="kg">Kilogram (kg)</option>
+<option value="g">Gram (g)</option>
+<option value="pcs">Pieces (pcs)</option>
+<option value="bag">Bag</option>
+<option value="box">Box</option>
+<option value="bottle">Bottle</option>
+<option value="portion">Portion</option>
+
+</select>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- SELLER FEES -->
+<!-- ===================================================== -->
+
+<div class="border-t border-outline-variant pt-stack-md">
+
+<h4 class="font-title-md text-on-surface mb-3">
+    Seller Fees
+</h4>
+
+<p class="text-sm text-on-surface-variant mb-4">
+    Set the packaging and delivery fees for this product.
+</p>
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+
+
+<!-- Packaging Fee -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Packaging Fee (MMK)
+</label>
+
+<div class="relative">
+
+<input
+    id="packagingFee"
+    th:field="*{packagingFee}"
+    type="number"
+    min="0"
+    step="100"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 pr-16 focus:ring-primary focus:border-primary text-body-lg font-body-lg"
+    placeholder="0">
+
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">
+    MMK
+</span>
+
+</div>
+
+<p class="text-xs text-on-surface-variant mt-1">
+    Packaging cost for this product.
+</p>
+
+</div>
+
+
+<!-- Delivery Fee -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Delivery Fee (MMK)
+</label>
+
+<div class="relative">
+
+<input
+    id="deliveryFee"
+    th:field="*{deliveryFee}"
+    type="number"
+    min="0"
+    step="100"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 pr-16 focus:ring-primary focus:border-primary text-body-lg font-body-lg"
+    placeholder="0">
+
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">
+    MMK
+</span>
+
+</div>
+
+<p class="text-xs text-on-surface-variant mt-1">
+    Delivery cost for this product.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- AVAILABLE DATE -->
+<!-- ===================================================== -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Available Date
+</label>
+
+<input
+    id="availableDate"
+    th:field="*{availableDate}"
+    type="date"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3">
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- EXPIRE DATE -->
+<!-- ===================================================== -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Expire Date
+</label>
+
+<input
+    id="expireDate"
+    th:field="*{expireDate}"
+    type="date"
+    class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3">
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- STATUS -->
+<!-- ===================================================== -->
+
+<div class="space-y-3 py-2">
+
+<label class="font-label-caps text-label-caps text-on-surface-variant block">
+    Product Status
+</label>
+
+
+<input
+    type="hidden"
+    id="status"
+    th:field="*{status}">
+
+
+<!-- IN STOCK -->
+
+<label class="inline-flex items-center cursor-pointer">
+
+<input
+    class="status-toggle sr-only peer"
+    data-value="IN_STOCK"
+    type="checkbox">
+
+<div class="w-11 h-6 bg-outline-variant rounded-full peer-checked:bg-primary relative
+            after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+            after:bg-white after:border after:rounded-full after:h-5 after:w-5
+            after:transition-all peer-checked:after:translate-x-full">
+</div>
+
+<span class="ml-3 text-body-sm">
+    In stock
+</span>
+
+</label>
+
+
+<!-- PRE ORDER -->
+
+<label class="inline-flex items-center cursor-pointer">
+
+<input
+    class="status-toggle sr-only peer"
+    data-value="PRE_ORDER"
+    type="checkbox">
+
+<div class="w-11 h-6 bg-outline-variant rounded-full peer-checked:bg-primary relative
+            after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+            after:bg-white after:border after:rounded-full after:h-5 after:w-5
+            after:transition-all peer-checked:after:translate-x-full">
+</div>
+
+<span class="ml-3 text-body-sm">
+    Pre-order
+</span>
+
+</label>
+
+
+<!-- DISCOUNT -->
+
+<label class="inline-flex items-center cursor-pointer">
+
+<input
+    class="status-toggle sr-only peer"
+    data-value="DISCOUNT"
+    type="checkbox">
+
+<div class="w-11 h-6 bg-outline-variant rounded-full peer-checked:bg-primary relative
+            after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+            after:bg-white after:border after:rounded-full after:h-5 after:w-5
+            after:transition-all peer-checked:after:translate-x-full">
+</div>
+
+<span class="ml-3 text-body-sm">
+    Apply discount
+</span>
+
+</label>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- ORDER TIME + LOCATION -->
+<!-- ===================================================== -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+
+
+<!-- ORDER WINDOW -->
+
+<div>
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Order Window
+</label>
+
+<div class="flex items-center gap-2">
+
+<input
+    id="orderStartTime"
+    th:field="*{orderStartTime}"
+    class="flex-1 bg-surface-container-low border-outline-variant rounded-lg p-2 text-sm"
+    type="time">
+
+<span class="text-outline">
+    to
+</span>
+
+<input
+    id="orderEndTime"
+    th:field="*{orderEndTime}"
+    class="flex-1 bg-surface-container-low border-outline-variant rounded-lg p-2 text-sm"
+    type="time">
+
+</div>
+
+</div>
+
+
+<!-- SHOP LOCATION -->
+
+<div class="space-y-3">
+
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">
+    Shop Location
+</label>
+
+
+<div class="relative">
+
+<input
+    id="shopLocation"
+    th:field="*{shopLocation}"
+    class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-3 pr-14 focus:ring-primary focus:border-primary"
+    placeholder="Search your shop location..."
+    type="text">
+
+
+<button
+    type="button"
+    onclick="openMap()"
+    class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 transition">
+
+<span class="material-symbols-outlined">
+    location_on
+</span>
+
+</button>
+
+</div>
+
+
+<div
+    id="map"
+    class="hidden w-full h-80 rounded-xl overflow-hidden border border-outline-variant shadow-sm">
+</div>
+
+
+<div class="grid grid-cols-2 gap-3">
+
+<div>
+
+<label class="text-xs text-on-surface-variant">
+    Latitude
+</label>
+
+<input
+    id="latitude"
+    th:field="*{latitude}"
+    readonly
+    class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-sm">
+
+</div>
+
+
+<div>
+
+<label class="text-xs text-on-surface-variant">
+    Longitude
+</label>
+
+<input
+    id="longitude"
+    th:field="*{longitude}"
+    readonly
+    class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-sm">
+
+</div>
+
+</div>
+
+
+<p class="text-xs text-on-surface-variant">
+    Click the map to select your exact shop location
+</p>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- SUCCESS MODAL -->
+<!-- ===================================================== -->
+
+<div
+    th:if="${success}"
+    id="successModal"
+    class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+
+<div class="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center animate-bounce">
+
+<div class="w-20 h-20 mx-auto rounded-full bg-green-100 flex items-center justify-center mb-4">
+
+<span class="material-symbols-outlined text-green-600 text-5xl">
+    check_circle
+</span>
+
+</div>
+
+<h2 class="text-2xl font-bold text-gray-800 mb-2">
+    Product posted successfully!
+</h2>
+
+<p class="text-gray-500 mb-6">
+    Your product has been published to the MegaMart marketplace.
+</p>
+
+<button
+    onclick="closeSuccessModal()"
+    class="w-full bg-primary text-white font-semibold py-3 rounded-full hover:brightness-110 transition">
+
+    Continue
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- ACTIONS -->
+<!-- ===================================================== -->
+
+<div class="flex items-center gap-stack-md pt-stack-lg border-t border-outline-variant">
+
+<button
+    class="flex-1 border-2 border-primary text-primary font-bold py-3 rounded-full hover:bg-primary-fixed/20 transition-all"
+    type="button">
+
+    Save Draft
+
+</button>
+
+
+<button
+    class="flex-1 bg-primary text-on-primary font-bold py-3 rounded-full hover:brightness-110 shadow-lg shadow-primary/20 transition-all scale-100 active:scale-95"
+    type="submit">
+
+    Publish Post
+
+</button>
+
+</div>
+
+
+</form>
+
+</section>
+
+
+<!-- ===================================================== -->
+<!-- RIGHT COLUMN - LIVE PREVIEW -->
+<!-- ===================================================== -->
+
+<aside class="lg:col-span-5 sticky top-24">
+
+<div class="mb-gutter">
+
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+
+<span class="material-symbols-outlined text-[18px]">
+    visibility
+</span>
+
+Live Preview
+
+</h4>
+
+
+<!-- ===================================================== -->
+<!-- PREVIEW CARD -->
+<!-- ===================================================== -->
+
+<div class="bg-white rounded-xl shadow-xl overflow-hidden border border-outline-variant ring-4 ring-primary/5">
+
+
+<!-- PREVIEW HEADER -->
+
+<div class="p-4 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+
+<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary">
+
+<img
+    th:if="${user.profilePhoto != null and !user.profilePhoto.isEmpty()}"
+    th:src="${user.profilePhoto}"
+    th:alt="${user.fullName}"
+    class="w-full h-full object-cover">
+
+
+<div
+    th:unless="${user.profilePhoto != null and !user.profilePhoto.isEmpty()}"
+    class="w-full h-full flex items-center justify-center bg-gray-100">
+
+<span class="material-symbols-outlined text-gray-400">
+    person
+</span>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h5
+    id="previewSeller"
+    class="font-title-md text-sm text-on-surface font-bold"
+    th:text="${user.fullName}">
+    Daw Hla May
+</h5>
+
+
+<div class="flex items-center gap-2 text-[10px] text-on-surface-variant">
+
+<span id="previewTimeAgo">
+    Just now
+</span>
+
+<span>•</span>
+
+<span
+    id="previewCategory"
+    class="font-bold text-primary">
+    Fresh & Grocery
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<span class="material-symbols-outlined text-outline">
+    more_horiz
+</span>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PREVIEW IMAGE -->
+<!-- ===================================================== -->
+
+<div class="relative aspect-square bg-surface-container-low">
+
+<img
+    id="imagePreview"
+    src=""
+    class="w-full h-full object-cover">
+
+
+<div
+    id="imageBadgeContainer"
+    class="absolute top-4 left-4 flex flex-col gap-2">
+
+
+<div
+    id="previewStatus"
+    class="bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold shadow-lg flex items-center gap-1">
+
+<span class="material-symbols-outlined text-[14px]">
+    check_circle
+</span>
+
+IN STOCK
+
+</div>
+
+
+<div
+    id="previewDiscount"
+    class="hidden bg-secondary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">
+
+15% OFF
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PREVIEW BODY -->
+<!-- ===================================================== -->
+
+<div class="p-gutter space-y-3">
+
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h4
+    id="previewProductName"
+    class="text-xl font-bold text-on-surface">
+
+Fresh Highlands Avocados
+
+</h4>
+
+
+<p class="text-primary font-bold text-2xl mt-1">
+
+<span id="previewPrice">
+    4500
+</span>
+
+<span class="text-sm">
+
+MMK /
+
+<span id="previewUnit">
+    KG
+</span>
+
+</span>
+
+</p>
+
+</div>
+
+
+<div class="bg-surface-container-high px-2 py-1 rounded text-[11px] font-medium text-on-surface-variant">
+
+<span id="previewQuantity">
+    12
+</span>
+
+<span id="previewQuantityUnit">
+    kg
+</span>
+
+left
+
+</div>
+
+</div>
+
+
+<p
+    id="previewDescription"
+    class="text-body-sm text-on-surface-variant line-clamp-3">
+
+Just arrived from the Shan hills!
+
+</p>
+
+<!-- Seller Fees Preview -->
+<div class="grid grid-cols-2 gap-2 pt-2">
+
+    <!-- Packaging -->
+    <div
+        class="bg-surface-container-low rounded-lg px-3 py-2">
+
+        <div class="flex items-center gap-1 text-[10px] text-on-surface-variant">
+
+            <span class="material-symbols-outlined text-[14px]">
+                inventory_2
+            </span>
+
+            Packaging
+        </div>
+
+        <p
+            id="previewPackagingFee"
+            class="font-bold text-sm text-on-surface">
+
+            0 MMK
+
+        </p>
+
+    </div>
+
+
+    <!-- Delivery -->
+    <div
+        class="bg-surface-container-low rounded-lg px-3 py-2">
+
+        <div class="flex items-center gap-1 text-[10px] text-on-surface-variant">
+
+            <span class="material-symbols-outlined text-[14px]">
+                local_shipping
+            </span>
+
+            Delivery
+        </div>
+
+        <p
+            id="previewDeliveryFee"
+            class="font-bold text-sm text-on-surface">
+
+            0 MMK
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PREVIEW METADATA -->
+<!-- ===================================================== -->
+
+<div class="flex flex-wrap gap-2 pt-2">
+
+
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full text-[10px] text-on-surface-variant">
+
+<span class="material-symbols-outlined text-[14px]">
+    schedule
+</span>
+
+<span id="previewOrderTime">
+    08:00 - 18:00
+</span>
+
+</div>
+
+
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full text-[10px] text-on-surface-variant">
+
+<span class="material-symbols-outlined text-[14px]">
+    location_on
+</span>
+
+<span id="previewLocation">
+    Taunggyi
+</span>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PREVIEW FOOTER -->
+<!-- ===================================================== -->
+
+<div class="px-gutter pb-gutter pt-2 border-t border-surface-container">
+
+
+<div class="flex items-center justify-between mb-4">
+
+
+<div class="flex items-center gap-1">
+
+<span
+    class="material-symbols-outlined text-primary text-[18px]"
+    style="font-variation-settings: 'FILL' 1;">
+    star
+</span>
+
+<span
+    class="material-symbols-outlined text-primary text-[18px]"
+    style="font-variation-settings: 'FILL' 1;">
+    star
+</span>
+
+<span
+    class="material-symbols-outlined text-primary text-[18px]"
+    style="font-variation-settings: 'FILL' 1;">
+    star
+</span>
+
+<span
+    class="material-symbols-outlined text-primary text-[18px]"
+    style="font-variation-settings: 'FILL' 1;">
+    star
+</span>
+
+<span class="material-symbols-outlined text-outline-variant text-[18px]">
+    star
+</span>
+
+<span class="text-[12px] font-medium text-on-surface-variant ml-1">
+    (4.8)
+</span>
+
+</div>
+
+
+<div class="flex items-center gap-3 bg-surface-container-low rounded-full px-2 py-1 border border-outline-variant">
+
+<button
+    class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors"
+    type="button">
+
+<span class="material-symbols-outlined text-[18px]">
+    remove
+</span>
+
+</button>
+
+
+<span class="font-bold text-sm">
+    1
+</span>
+
+
+<button
+    class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors"
+    type="button">
+
+<span class="material-symbols-outlined text-[18px]">
+    add
+</span>
+
+</button>
+
+</div>
+
+</div>
+
+
+<button
+    type="button"
+    class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all">
+
+<span class="material-symbols-outlined">
+    shopping_cart
+</span>
+
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- GUIDANCE -->
+<!-- ===================================================== -->
+
+<div class="mt-stack-lg p-gutter bg-primary-fixed/10 border border-primary-fixed rounded-xl flex gap-3">
+
+<span class="material-symbols-outlined text-primary">
+    info
+</span>
+
+<p class="text-[12px] text-on-surface-variant leading-relaxed">
+
+<strong class="text-primary">
+    Pro Tip:
+</strong>
+
+Posts with clear descriptions and high-quality social-style photos tend to sell faster on MegaMart.
+
+</p>
+
+</div>
+
+</div>
+
+</aside>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- Footer -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- ===================================================== -->
+<!-- BASIC FORM INTERACTION -->
+<!-- ===================================================== -->
+
+<script>
+
+const inputs =
+    document.querySelectorAll('input, textarea');
+
+inputs.forEach(input => {
+
+    input.addEventListener('focus', () => {
+
+        if (input.parentElement) {
+
+            input.parentElement.classList.add(
+                'scale-[1.01]'
+            );
+
+            input.parentElement.style.transition =
+                'transform 0.2s ease';
+        }
+
+    });
+
+
+    input.addEventListener('blur', () => {
+
+        if (input.parentElement) {
+
+            input.parentElement.classList.remove(
+                'scale-[1.01]'
+            );
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+<!-- ===================================================== -->
+<!-- LIVE PREVIEW -->
+<!-- ===================================================== -->
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // =========================================
+    // FORM INPUTS
+    // =========================================
+
+    const productInput =
+        document.getElementById('productName');
+
+    const priceInput =
+        document.getElementById('price');
+
+    const unitInput =
+        document.getElementById('unit');
+
+    const quantityInput =
+        document.getElementById('quantity');
+
+    const descriptionInput =
+        document.getElementById('description');
+
+    const orderStartInput =
+        document.getElementById('orderStartTime');
+
+    const orderEndInput =
+        document.getElementById('orderEndTime');
+
+    const locationInput =
+        document.getElementById('shopLocation');
+
+    const statusInput =
+        document.getElementById('status');
+
+    const packagingFeeInput =
+        document.getElementById('packagingFee');
+
+    const deliveryFeeInput =
+        document.getElementById('deliveryFee');
+
+    const imageInput =
+        document.getElementById('imageUpload');
+
+
+    // =========================================
+    // PREVIEW ELEMENTS
+    // =========================================
+
+    const previewProductName =
+        document.getElementById('previewProductName');
+
+    const previewCategory =
+        document.getElementById('previewCategory');
+
+    const previewPrice =
+        document.getElementById('previewPrice');
+
+    const previewUnit =
+        document.getElementById('previewUnit');
+
+    const previewQuantity =
+        document.getElementById('previewQuantity');
+
+    const previewQuantityUnit =
+        document.getElementById('previewQuantityUnit');
+
+    const previewDescription =
+        document.getElementById('previewDescription');
+
+    const previewOrderTime =
+        document.getElementById('previewOrderTime');
+
+    const previewLocation =
+        document.getElementById('previewLocation');
+
+    const previewStatus =
+        document.getElementById('previewStatus');
+
+    const previewDiscount =
+        document.getElementById('previewDiscount');
+
+    const previewPackagingFee =
+        document.getElementById('previewPackagingFee');
+
+    const previewDeliveryFee =
+        document.getElementById('previewDeliveryFee');
+
+    const imagePreview =
+        document.getElementById('imagePreview');
+
+
+    // =========================================
+    // FORMAT MONEY
+    // =========================================
+
+    function formatPrice(value) {
+
+        if (
+            value === null ||
+            value === undefined ||
+            value === '' ||
+            isNaN(value)
+        ) {
+            return '0';
+        }
+
+        return new Intl.NumberFormat('en-US')
+            .format(Number(value));
+    }
+
+
+    // =========================================
+    // UPDATE PREVIEW
+    // =========================================
+
+    function updatePreview() {
+
+        // -------------------------
+        // Category
+        // -------------------------
+
+        const selectedCategory =
+            document.getElementById('categoryName')?.value;
+
+        if (previewCategory) {
+
+            previewCategory.textContent =
+                selectedCategory || 'Fresh & Grocery';
+
+        }
+
+
+        // -------------------------
+        // Product Name
+        // -------------------------
+
+        if (previewProductName) {
+
+            previewProductName.textContent =
+                productInput?.value ||
+                'Fresh Highlands Avocados';
+
+        }
+
+
+        // -------------------------
+        // Price
+        // -------------------------
+
+        if (previewPrice) {
+
+            previewPrice.textContent =
+                formatPrice(priceInput?.value);
+
+        }
+
+
+        // -------------------------
+        // Unit
+        // -------------------------
+
+        if (previewUnit) {
+
+            previewUnit.textContent =
+                unitInput?.value?.toUpperCase() || 'KG';
+
+        }
+
+
+        // -------------------------
+        // Quantity
+        // -------------------------
+
+        if (previewQuantity) {
+
+            previewQuantity.textContent =
+                quantityInput?.value || '12';
+
+        }
+
+
+        // -------------------------
+        // Quantity Unit
+        // -------------------------
+
+        if (previewQuantityUnit) {
+
+            previewQuantityUnit.textContent =
+                unitInput?.value || 'kg';
+
+        }
+
+
+        // -------------------------
+        // Description
+        // -------------------------
+
+        if (previewDescription) {
+
+            previewDescription.textContent =
+                descriptionInput?.value ||
+                'Just arrived from the Shan hills!';
+
+        }
+
+
+        // -------------------------
+        // Order Time
+        // -------------------------
+
+        if (previewOrderTime) {
+
+            const start =
+                orderStartInput?.value || '08:00';
+
+            const end =
+                orderEndInput?.value || '18:00';
+
+            previewOrderTime.textContent =
+                `${start} - ${end}`;
+
+        }
+
+
+        // -------------------------
+        // Location
+        // -------------------------
+
+        if (previewLocation) {
+
+            previewLocation.textContent =
+                locationInput?.value || 'Taunggyi';
+
+        }
+
+
+        // -------------------------
+        // Packaging Fee
+        // -------------------------
+
+        if (previewPackagingFee) {
+
+            previewPackagingFee.textContent =
+                `${formatPrice(packagingFeeInput?.value)} MMK`;
+
+        }
+
+
+        // -------------------------
+        // Delivery Fee
+        // -------------------------
+
+        if (previewDeliveryFee) {
+
+            previewDeliveryFee.textContent =
+                `${formatPrice(deliveryFeeInput?.value)} MMK`;
+
+        }
+
+
+        // -------------------------
+        // Product Status
+        // -------------------------
+
+        const status =
+            statusInput?.value || 'IN_STOCK';
+
+
+        if (previewStatus) {
+
+            if (status === 'IN_STOCK') {
+
+                previewStatus.innerHTML = `
+                    <span class="material-symbols-outlined text-[14px]">
+                        check_circle
+                    </span>
+                    IN STOCK
+                `;
+
+                previewStatus.className =
+                    'bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold shadow-lg flex items-center gap-1';
+
+            }
+
+            else if (status === 'PRE_ORDER') {
+
+                previewStatus.innerHTML = `
+                    <span class="material-symbols-outlined text-[14px]">
+                        schedule
+                    </span>
+                    PRE ORDER
+                `;
+
+                previewStatus.className =
+                    'bg-blue-600 text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg flex items-center gap-1';
+
+            }
+
+            else {
+
+                previewStatus.innerHTML = `
+                    <span class="material-symbols-outlined text-[14px]">
+                        sell
+                    </span>
+                    DISCOUNT
+                `;
+
+                previewStatus.className =
+                    'bg-secondary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold shadow-lg flex items-center gap-1';
+
+            }
+
+        }
+
+
+        // -------------------------
+        // Hide discount badge
+        // -------------------------
+        // You currently don't have a
+        // discount percentage field.
+        // Therefore don't show fake 15% OFF.
+
+        if (previewDiscount) {
+
+            previewDiscount.classList.add('hidden');
+
+        }
+
+    }
+
+
+    // =========================================
+    // IMAGE PREVIEW
+    // =========================================
+
+    if (imageInput && imagePreview) {
+
+        imageInput.addEventListener('change', function () {
+
+            const file =
+                this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload = function (event) {
+
+                imagePreview.src =
+                    event.target.result;
+
+            };
+
+
+            reader.readAsDataURL(file);
+
+        });
+
+    }
+
+
+    // =========================================
+    // LIVE FIELD UPDATES
+    // =========================================
+
+    const previewInputs = [
+
+        productInput,
+        priceInput,
+        unitInput,
+        quantityInput,
+        descriptionInput,
+        orderStartInput,
+        orderEndInput,
+        locationInput,
+        statusInput,
+        packagingFeeInput,
+        deliveryFeeInput
+
+    ];
+
+
+    previewInputs.forEach(input => {
+
+        if (!input) {
+            return;
+        }
+
+
+        input.addEventListener(
+            'input',
+            updatePreview
+        );
+
+
+        input.addEventListener(
+            'change',
+            updatePreview
+        );
+
+    });
+
+
+    // Initial preview
+    updatePreview();
+
+});
+
+</script>
+
+<!-- ===================================================== -->
+<!-- CATEGORY SELECTION -->
+<!-- ===================================================== -->
+
+<script>
+
+document.querySelectorAll('.category-btn')
+    .forEach(btn => {
+
+        btn.addEventListener('click', function () {
+
+            const categoryId =
+                this.dataset.id;
+
+            const categoryName =
+                this.querySelector(
+                    'span:last-child'
+                ).textContent.trim();
+
+
+            // Save category ID
+            document.getElementById(
+                'categoryId'
+            ).value = categoryId;
+
+
+            // Save category name
+            document.getElementById(
+                'categoryName'
+            ).value = categoryName;
+
+
+            // Preview
+            const previewCategory =
+                document.getElementById(
+                    'previewCategory'
+                );
+
+            if (previewCategory) {
+
+                previewCategory.textContent =
+                    categoryName;
+
+            }
+
+
+            // Visual selection
+            document
+                .querySelectorAll('.category-btn')
+                .forEach(button => {
+
+                    button.classList.remove(
+                        'border-primary',
+                        'bg-primary-fixed/20',
+                        'text-primary'
+                    );
+
+                    button.classList.add(
+                        'border-outline-variant'
+                    );
+
+                });
+
+
+            this.classList.add(
+                'border-primary',
+                'bg-primary-fixed/20',
+                'text-primary'
+            );
+
+            this.classList.remove(
+                'border-outline-variant'
+            );
+
+        });
+
+    });
+
+</script>
+
+
+<!-- ===================================================== -->
+<!-- STATUS TOGGLE -->
+<!-- ===================================================== -->
+
+<script>
+
+document
+    .querySelectorAll('.status-toggle')
+    .forEach(toggle => {
+
+        toggle.addEventListener(
+            'change',
+            function () {
+
+
+                /* Only one status */
+
+                document
+                    .querySelectorAll('.status-toggle')
+                    .forEach(cb => {
+
+                        if (cb !== this) {
+
+                            cb.checked =
+                                false;
+
+                        }
+
+                    });
+
+
+                const statusInput =
+                    document.getElementById(
+                        'status'
+                    );
+
+
+                if (this.checked) {
+
+                    statusInput.value =
+                        this.dataset.value;
+
+                }
+
+
+                else {
+
+                    statusInput.value =
+                        '';
+
+                }
+
+
+                statusInput.dispatchEvent(
+                    new Event('change')
+                );
+
+            }
+        );
+
+    });
+
+</script>
+
+
+<!-- ===================================================== -->
+<!-- GOOGLE MAPS -->
+<!-- ===================================================== -->
+
+<script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAx-CbCKiQssR6UdDcCuQNm0MfrNyakA5o&libraries=places"
+    async
+    defer>
+</script>
+
+
+<script>
+
+let map;
+let marker;
+let autocomplete;
+
+
+/* ===================================================== */
+/* OPEN MAP */
+/* ===================================================== */
+
+function openMap() {
+
+
+    const mapDiv =
+        document.getElementById(
+            'map'
+        );
+
+
+    mapDiv.classList.remove(
+        'hidden'
+    );
+
+
+    const defaultLocation = {
+
+        lat: 20.7836,
+
+        lng: 97.0374
+
+    };
+
+
+    map =
+        new google.maps.Map(
+            mapDiv,
+            {
+
+                center:
+                    defaultLocation,
+
+                zoom: 18
+
+            }
+        );
+
+
+    marker =
+        new google.maps.Marker({
+
+            position:
+                defaultLocation,
+
+            map:
+                map,
+
+            title:
+                'Taunggyi Myoma Zay',
+
+            draggable:
+                true
+
+        });
+
+
+    /* Default coordinates */
+
+    document.getElementById(
+        'latitude'
+    ).value =
+        defaultLocation.lat;
+
+
+    document.getElementById(
+        'longitude'
+    ).value =
+        defaultLocation.lng;
+
+
+    /* Map click */
+
+    map.addListener(
+        'click',
+        function (event) {
+
+
+            const lat =
+                event.latLng.lat();
+
+
+            const lng =
+                event.latLng.lng();
+
+
+            marker.setPosition(
+                event.latLng
+            );
+
+
+            document.getElementById(
+                'latitude'
+            ).value =
+                lat;
+
+
+            document.getElementById(
+                'longitude'
+            ).value =
+                lng;
+
+        }
+    );
+
+
+    /* Marker drag */
+
+    marker.addListener(
+        'dragend',
+        function (event) {
+
+
+            document.getElementById(
+                'latitude'
+            ).value =
+                event.latLng.lat();
+
+
+            document.getElementById(
+                'longitude'
+            ).value =
+                event.latLng.lng();
+
+        }
+    );
+
+}
+
+
+/* ===================================================== */
+/* GOOGLE AUTOCOMPLETE */
+/* ===================================================== */
+
+function initAutocomplete() {
+
+
+    const input =
+        document.getElementById(
+            'shopLocation'
+        );
+
+
+    if (!input ||
+        typeof google === 'undefined' ||
+        !google.maps.places) {
+
+        return;
+
+    }
+
+
+    autocomplete =
+        new google.maps.places.Autocomplete(
+            input
+        );
+
+
+    autocomplete.addListener(
+        'place_changed',
+        function () {
+
+
+            const place =
+                autocomplete.getPlace();
+
+
+            if (!place.geometry) {
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                'shopLocation'
+            ).value =
+                place.name;
+
+
+            document.getElementById(
+                'latitude'
+            ).value =
+                place.geometry
+                    .location
+                    .lat();
+
+
+            document.getElementById(
+                'longitude'
+            ).value =
+                place.geometry
+                    .location
+                    .lng();
+
+        }
+    );
+
+}
+
+
+/* Google Maps script loads asynchronously */
+
+window.initAutocomplete =
+    initAutocomplete;
+
+</script>
+
+
+<!-- ===================================================== -->
+<!-- SUCCESS MODAL -->
+<!-- ===================================================== -->
+
+<script>
+
+function closeSuccessModal() {
+
+
+    const modal =
+        document.getElementById(
+            'successModal'
+        );
+
+
+    if (modal) {
+
+        modal.style.display =
+            'none';
+
+    }
+
+
+    window.history.replaceState(
+        {},
+        document.title,
+        '/products'
+    );
+
+}
+
+
+setTimeout(() => {
+
+
+    const modal =
+        document.getElementById(
+            'successModal'
+        );
+
+
+    if (modal) {
+
+        modal.style.display =
+            'none';
+
+
+        window.history.replaceState(
+            {},
+            document.title,
+            '/products'
+        );
+
+    }
+
+}, 3000);
+
+</script>
+
+
+</body>
+</html>

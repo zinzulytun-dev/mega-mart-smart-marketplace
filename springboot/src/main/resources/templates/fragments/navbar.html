@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<nav th:fragment="navbar"
+     class="flex items-center px-5 md:px-container-padding-desktop
+            w-full h-20 sticky top-0 z-50
+            bg-surface/80 backdrop-blur-md
+            border-b border-outline-variant
+            dark:border-outline">
+
+    <!-- ===================================== -->
+    <!-- LEFT : LOGO + NAVIGATION -->
+    <!-- ===================================== -->
+
+    <div class="flex items-center gap-8 flex-1">
+
+        <!-- ========================= -->
+        <!-- MEGAMART LOGO -->
+        <!-- ========================= -->
+
+        <!-- MegaMart Logo -->
+
+<a th:href="@{/}"
+   class="flex items-center gap-2 group">
+
+    <!-- Logo Mark -->
+    <div class="relative w-11 h-11
+                flex items-center justify-center
+                rounded-lg bg-primary
+                group-hover:scale-105
+                transition-transform">
+
+        <!-- Shopping Bag -->
+        <div class="w-7 h-7
+                    border-2 border-white
+                    rounded-b-md
+                    relative">
+
+            <!-- Bag Handle -->
+            <div class="absolute
+                        -top-2
+                        left-1/2
+                        -translate-x-1/2
+                        w-3 h-3
+                        border-2 border-white
+                        border-b-0
+                        rounded-t-full">
+            </div>
+
+            <!-- Leaf -->
+            <div class="absolute
+                        -right-1
+                        top-1
+                        w-2 h-2
+                        bg-white
+                        rounded-full
+                        rotate-45">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Brand Name -->
+    <div class="leading-none">
+
+        <div class="text-xl
+                    font-black
+                    tracking-tight
+                    text-primary">
+
+            MegaMart
+
+        </div>
+
+        <div class="text-[8px]
+                    font-semibold
+                    tracking-[0.18em]
+                    text-on-surface-variant
+                    uppercase
+                    mt-1">
+
+            TGI Marketplace
+
+        </div>
+
+    </div>
+
+</a>
+
+        <!-- ========================= -->
+        <!-- NAVIGATION LINKS -->
+        <!-- ========================= -->
+
+        <div class="hidden md:flex items-center gap-6">
+
+            <!-- Marketplace -->
+            <a class="font-title-md
+                      text-on-surface-variant
+                      hover:text-primary
+                      transition-colors"
+               th:href="@{/products}">
+
+                Marketplace
+
+            </a>
+
+
+            <!-- ========================= -->
+            <!-- GUEST USER -->
+            <!-- ========================= -->
+
+            <a sec:authorize="!isAuthenticated()"
+               th:href="@{/register}"
+               class="font-title-md
+                      text-on-surface-variant
+                      hover:text-primary
+                      transition-colors">
+
+                Sell with Us
+
+            </a>
+
+
+            <!-- ========================= -->
+            <!-- AUTHENTICATED USER -->
+            <!-- ========================= -->
+
+            <a sec:authorize="isAuthenticated()"
+               th:href="@{/products/post}"
+               class="font-title-md
+                      text-on-surface-variant
+                      hover:text-primary
+                      transition-colors">
+
+                Sell with Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===================================== -->
+    <!-- CENTER : SEARCH BAR -->
+    <!-- ===================================== -->
+
+    <form th:action="@{/products/search}"
+          method="get"
+          class="hidden lg:flex items-center
+                 bg-surface-container-low
+                 px-4 py-2
+                 rounded-full
+                 border border-outline-variant
+                 w-80">
+
+        <span class="material-symbols-outlined
+                     text-on-surface-variant">
+
+            search
+
+        </span>
+
+
+        <input name="keyword"
+               th:value="${searchKeyword}"
+               class="bg-transparent
+                      border-none
+                      focus:ring-0
+                      w-full
+                      text-body-sm
+                      outline-none"
+               placeholder="Search for products or sellers..."
+               type="text"/>
+
+    </form>
+
+
+
+    <!-- ===================================== -->
+    <!-- RIGHT : USER ACTIONS -->
+    <!-- ===================================== -->
+
+    <div class="flex items-center
+                justify-end
+                gap-4
+                flex-1">
+
+
+        <!-- ================================= -->
+        <!-- GUEST USER -->
+        <!-- ================================= -->
+
+        <div sec:authorize="!isAuthenticated()"
+             class="flex items-center gap-3">
+
+
+            <!-- Explore as Guest -->
+
+            <a class="text-primary
+                      font-bold
+                      border-b-2
+                      border-primary
+                      pb-1
+                      font-label-caps
+                      text-label-caps"
+               th:href="@{/products}">
+
+                Explore as Guest
+
+            </a>
+
+
+            <!-- Join -->
+
+            <a th:href="@{/register}"
+               class="px-4 py-2
+                      rounded-xl
+                      bg-soft-rose
+                      text-[#400010]">
+
+                Join With Us
+
+            </a>
+
+
+            <!-- Login -->
+
+            <a th:href="@{/login}"
+               class="px-4 py-2
+                      rounded-xl
+                      border border-soft-rose
+                      text-soft-rose">
+
+                Login
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ================================= -->
+        <!-- AUTHENTICATED USER -->
+        <!-- ================================= -->
+
+        <div sec:authorize="isAuthenticated()"
+             class="flex items-center gap-3">
+
+
+            <!-- ========================= -->
+            <!-- CART -->
+            <!-- ========================= -->
+
+            <a href="/cart"
+               class="relative">
+
+                <span class="material-symbols-outlined
+                             text-on-surface-variant
+                             hover:text-primary
+                             cursor-pointer">
+
+                    shopping_cart
+
+                </span>
+
+
+                <!-- Cart Count -->
+
+                <span id="cart-count"
+                      class="absolute
+                             -top-2
+                             -right-3
+                             bg-blue-600
+                             text-white
+                             text-xs
+                             rounded-full
+                             w-5 h-5
+                             flex items-center
+                             justify-center">
+
+                    0
+
+                </span>
+
+            </a>
+
+
+
+            <!-- ========================= -->
+            <!-- NOTIFICATION -->
+            <!-- ========================= -->
+
+            <a href="/notifications"
+               class="relative
+                      inline-flex
+                      items-center
+                      justify-center
+                      text-on-surface-variant
+                      hover:bg-primary-fixed-dim/20
+                      p-2
+                      rounded-full">
+
+
+                <span class="material-symbols-outlined">
+
+                    notifications
+
+                </span>
+
+
+                <!-- Unread Notification Badge -->
+
+                <span th:if="${unreadNotificationCount > 0}"
+                      th:text="${unreadNotificationCount}"
+                      class="absolute
+                             -top-1
+                             -right-1
+                             min-w-[18px]
+                             h-[18px]
+                             px-1
+                             bg-red-500
+                             text-white
+                             text-[10px]
+                             font-black
+                             rounded-full
+                             flex items-center
+                             justify-center">
+
+                    0
+
+                </span>
+
+            </a>
+
+
+
+            <!-- ========================= -->
+            <!-- PROFILE -->
+            <!-- ========================= -->
+
+            <a th:href="@{/profile}"
+               class="inline-flex
+                      items-center
+                      justify-center">
+
+                <span class="material-symbols-outlined
+                             text-on-surface-variant
+                             hover:bg-primary-fixed-dim/20
+                             hover:text-primary
+                             p-2
+                             rounded-full
+                             transition">
+
+                    person
+
+                </span>
+
+            </a>
+
+
+
+            <!-- ========================= -->
+            <!-- LOGOUT -->
+            <!-- ========================= -->
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="material-symbols-outlined
+                               text-on-surface-variant
+                               hover:bg-primary-fixed-dim/20
+                               hover:text-primary
+                               p-2
+                               rounded-full
+                               transition">
+
+                    logout
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===================================== -->
+    <!-- CART COUNT SCRIPT -->
+    <!-- ===================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const cartCountElement =
+                document.getElementById("cart-count");
+
+
+            if (cartCountElement) {
+
+                fetch('/cart/count')
+
+                    .then(response => response.text())
+
+                    .then(count => {
+
+                        cartCountElement.innerText = count;
+
+                    })
+
+                    .catch(error => {
+
+                        console.log(error);
+
+                    });
+
+            }
+
+        });
+
+    </script>
+
+</nav>
+
+</html>

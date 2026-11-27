@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+
+<aside th:fragment="sidebar"
+       class="hidden lg:flex flex-col h-[calc(100vh-64px)]
+              py-stack-lg px-gutter
+              border-r border-outline-variant
+              w-80 sticky top-16 shrink-0">
+
+
+    <!-- ========================= -->
+    <!-- USER GREETING -->
+    <!-- ========================= -->
+
+    <div class="mb-8">
+
+        <div class="flex items-center gap-3 mb-2">
+
+
+            <!-- Profile Photo -->
+
+            <div class="w-10 h-10 rounded-full
+                        overflow-hidden shrink-0
+                        bg-primary-fixed
+                        border-2 border-primary">
+
+                <!-- User photo -->
+
+                <img
+                    sec:authorize="isAuthenticated()"
+                    th:if="${user != null
+                            and user.profilePhoto != null
+                            and !user.profilePhoto.isEmpty()}"
+                    th:src="${user.profilePhoto}"
+                    th:alt="${user.fullName}"
+                    class="w-full h-full object-cover"
+                >
+
+
+                <!-- Default icon -->
+
+                <div
+                    sec:authorize="isAuthenticated()"
+                    th:unless="${user != null
+                               and user.profilePhoto != null
+                               and !user.profilePhoto.isEmpty()}"
+                    class="w-full h-full
+                           flex items-center justify-center
+                           bg-primary-fixed">
+
+                    <span class="material-symbols-outlined text-primary">
+                        person
+                    </span>
+
+                </div>
+
+
+                <!-- Guest icon -->
+
+                <div
+                    sec:authorize="!isAuthenticated()"
+                    class="w-full h-full
+                           flex items-center justify-center
+                           bg-primary-fixed">
+
+                    <span class="material-symbols-outlined text-primary">
+                        account_circle
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Greeting -->
+
+            <div>
+
+                <!-- Guest -->
+
+                <p
+                    sec:authorize="!isAuthenticated()"
+                    class="font-title-md text-title-md text-primary">
+
+                    Hello, Guest
+
+                </p>
+
+
+                <!-- Logged-in user -->
+
+                <p
+                    sec:authorize="isAuthenticated()"
+                    class="font-title-md text-title-md text-primary">
+
+                    Hello,
+                    <span th:text="${user != null ? user.fullName : 'User'}">
+                        User
+                    </span>
+
+                </p>
+
+
+                <p class="text-xs text-on-surface-variant">
+                    Local Market Guide
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- PRODUCT STATUS NAVIGATION -->
+    <!-- ========================= -->
+
+    <nav class="flex flex-col gap-2">
+
+
+        <!-- ========================= -->
+        <!-- Discount Product -->
+        <!-- ========================= -->
+
+        <a th:href="@{/products/status/DISCOUNT}"
+           class="flex items-center gap-3 p-3
+                  text-on-surface-variant
+                  hover:bg-surface-container-high
+                  hover:text-primary
+                  transition-all
+                  rounded-lg">
+
+            <span class="material-symbols-outlined">
+                local_offer
+            </span>
+
+            <span class="font-label-caps text-label-caps">
+                Discount Product
+            </span>
+
+        </a>
+
+
+        <!-- ========================= -->
+        <!-- Pre Order -->
+        <!-- ========================= -->
+
+        <a th:href="@{/products/status/PRE_ORDER}"
+           class="flex items-center gap-3 p-3
+                  text-on-surface-variant
+                  hover:bg-surface-container-high
+                  hover:text-primary
+                  transition-all
+                  rounded-lg">
+
+            <span class="material-symbols-outlined">
+                pending_actions
+            </span>
+
+            <span class="font-label-caps text-label-caps">
+                Pre Order
+            </span>
+
+        </a>
+
+
+        <!-- ========================= -->
+        <!-- In Stock -->
+        <!-- ========================= -->
+
+        <a th:href="@{/products/status/IN_STOCK}"
+           class="flex items-center gap-3 p-3
+                  text-on-surface-variant
+                  hover:bg-surface-container-high
+                  hover:text-primary
+                  transition-all
+                  rounded-lg">
+
+            <span class="material-symbols-outlined">
+                inventory
+            </span>
+
+            <span class="font-label-caps text-label-caps">
+                In Stock
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+    <!-- ========================= -->
+    <!-- BOTTOM MENU -->
+    <!-- ========================= -->
+
+    <div class="mt-auto pt-8
+                border-t border-outline-variant
+                flex flex-col gap-2">
+
+
+        <!-- ========================= -->
+        <!-- Account Settings -->
+        <!-- ========================= -->
+
+        <div sec:authorize="isAuthenticated()">
+
+            <a th:href="@{/profile/settings}"
+               class="flex items-center gap-3 p-3
+                      text-on-surface-variant
+                      hover:bg-surface-container-high
+                      hover:text-primary
+                      transition-all
+                      rounded-lg">
+
+                <span class="material-symbols-outlined">
+                    settings
+                </span>
+
+                <span class="font-label-caps text-label-caps">
+                    Account Settings
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- Become a Seller -->
+        <!-- ========================= -->
+
+        <a th:href="@{/products/post}"
+           sec:authorize="isAuthenticated()"
+           class="mt-4 w-full
+                  py-3
+                  rounded-xl
+                  bg-primary
+                  text-white
+                  font-bold
+                  font-label-caps
+                  text-label-caps
+                  shadow-lg
+                  hover:brightness-110
+                  transition-all
+                  text-center">
+
+            Become a Seller
+
+        </a>
+
+
+    </div>
+
+
+</aside>
+
+
+</html>

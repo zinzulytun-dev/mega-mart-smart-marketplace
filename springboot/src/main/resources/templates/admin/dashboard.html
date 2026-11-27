@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MegaMart Admin Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-900">
+
+
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
+
+<div class="flex min-h-screen">
+
+    <aside class="w-64 bg-white border-r border-slate-200
+                  hidden md:flex flex-col">
+
+        <!-- LOGO -->
+        <div class="p-6 border-b border-slate-200">
+
+            <h1 class="text-2xl font-black text-blue-600">
+                MegaMart
+            </h1>
+
+            <p class="text-xs text-slate-500 mt-1">
+                ADMIN PANEL
+            </p>
+
+        </div>
+
+
+        <!-- MENU -->
+        <nav class="p-4 space-y-2">
+
+            <!-- DASHBOARD -->
+            <a href="/admin/dashboard"
+               class="flex items-center gap-3
+                      px-4 py-3 rounded-xl
+                      bg-blue-50 text-blue-600
+                      font-bold">
+
+                <span class="material-symbols-outlined">
+                    dashboard
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <!-- USERS -->
+            <a href="/admin/users"
+               class="flex items-center gap-3
+                      px-4 py-3 rounded-xl
+                      text-slate-600
+                      hover:bg-slate-50
+                      font-medium">
+
+                <span class="material-symbols-outlined">
+                    group
+                </span>
+
+                Users
+
+            </a>
+
+
+            <!-- PRODUCTS -->
+            <a href="#"
+               class="flex items-center gap-3
+                      px-4 py-3 rounded-xl
+                      text-slate-600
+                      hover:bg-slate-50
+                      font-medium">
+
+                <span class="material-symbols-outlined">
+                    inventory_2
+                </span>
+
+                Products
+
+            </a>
+
+
+            <!-- ORDERS -->
+            <a href="#"
+               class="flex items-center gap-3
+                      px-4 py-3 rounded-xl
+                      text-slate-600
+                      hover:bg-slate-50
+                      font-medium">
+
+                <span class="material-symbols-outlined">
+                    shopping_bag
+                </span>
+
+                Orders
+
+            </a>
+
+        </nav>
+
+
+        <!-- BOTTOM -->
+        <div class="mt-auto p-4">
+
+            <a href="/"
+               class="flex items-center gap-3
+                      px-4 py-3 rounded-xl
+                      text-slate-600
+                      hover:bg-slate-50">
+
+                <span class="material-symbols-outlined">
+                    storefront
+                </span>
+
+                Back to MegaMart
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================================
+         MAIN CONTENT
+         ================================================= -->
+
+    <main class="flex-1">
+
+
+        <!-- TOP BAR -->
+
+        <header class="bg-white border-b border-slate-200">
+
+            <div class="px-6 py-5
+                        flex items-center justify-between">
+
+                <div>
+
+                    <h2 class="text-2xl font-black">
+                        Admin Dashboard
+                    </h2>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        Manage your MegaMart system
+                    </p>
+
+                </div>
+
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-10 h-10 rounded-full
+                                bg-blue-100
+                                flex items-center justify-center">
+
+                        <span class="material-symbols-outlined
+                                     text-blue-600">
+
+                            admin_panel_settings
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="hidden sm:block">
+
+                        <p class="font-bold text-sm">
+                            Administrator
+                        </p>
+
+                        <p class="text-xs text-slate-500">
+                            Admin
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <div class="p-6">
+
+
+            <!-- WELCOME -->
+
+            <div class="mb-8">
+
+                <h3 class="text-xl font-black">
+                    Welcome to MegaMart Admin
+                </h3>
+
+                <p class="text-slate-500 mt-1">
+                    Monitor your MegaMart system.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATISTICS
+                 ================================================= -->
+
+            <div class="grid grid-cols-1
+                        sm:grid-cols-2
+                        lg:grid-cols-3
+                        gap-6
+                        mb-8">
+
+
+                <!-- TOTAL USERS -->
+
+                <div class="bg-white
+                            border border-slate-200
+                            rounded-2xl
+                            p-6">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-sm font-medium text-slate-500">
+                                Total Users
+                            </p>
+
+                            <h3 class="text-3xl font-black mt-2"
+                                th:text="${totalUsers}">
+                                0
+                            </h3>
+
+                        </div>
+
+
+                        <div class="w-12 h-12
+                                    rounded-xl
+                                    bg-blue-100
+                                    text-blue-600
+                                    flex items-center justify-center">
+
+                            <span class="material-symbols-outlined">
+                                group
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL PRODUCTS -->
+
+                <div class="bg-white
+                            border border-slate-200
+                            rounded-2xl
+                            p-6">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-sm font-medium text-slate-500">
+                                Total Products
+                            </p>
+
+                            <h3 class="text-3xl font-black mt-2"
+                                th:text="${totalProducts}">
+                                0
+                            </h3>
+
+                        </div>
+
+
+                        <div class="w-12 h-12
+                                    rounded-xl
+                                    bg-green-100
+                                    text-green-600
+                                    flex items-center justify-center">
+
+                            <span class="material-symbols-outlined">
+                                inventory_2
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MOST SELLING PRODUCT -->
+
+                <div class="bg-white
+                            border border-slate-200
+                            rounded-2xl
+                            p-6">
+
+                    <div class="flex items-center justify-between">
+
+                        <div class="min-w-0">
+
+                            <p class="text-sm font-medium text-slate-500">
+                                Most Selling Product
+                            </p>
+
+                            <h3 class="text-xl font-black mt-2 truncate"
+                                th:text="${mostSellingProduct}">
+                                No sales yet
+                            </h3>
+
+                        </div>
+
+
+                        <div class="w-12 h-12
+                                    flex-shrink-0
+                                    rounded-xl
+                                    bg-purple-100
+                                    text-purple-600
+                                    flex items-center justify-center">
+
+                            <span class="material-symbols-outlined">
+                                trending_up
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 SALES CHARTS
+                 ================================================= -->
+
+            <div class="grid grid-cols-1
+                        lg:grid-cols-2
+                        gap-6
+                        mb-8">
+
+
+                <!-- WEEKLY SALES LINE CHART -->
+
+                <div class="bg-white
+                            border border-slate-200
+                            rounded-2xl
+                            p-6">
+
+                    <div class="mb-5">
+
+                        <h4 class="text-lg font-black">
+                            Total Sales by Week
+                        </h4>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Weekly sales performance
+                        </p>
+
+                    </div>
+
+
+                    <div class="h-80">
+
+                        <canvas id="weeklySalesChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORY SALES PIE CHART -->
+
+                <div class="bg-white
+                            border border-slate-200
+                            rounded-2xl
+                            p-6">
+
+                    <div class="mb-5">
+
+                        <h4 class="text-lg font-black">
+                            Total Sales by Category
+                        </h4>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Sales distribution by category
+                        </p>
+
+                    </div>
+
+
+                    <div class="h-80
+                                flex items-center justify-center">
+
+                        <canvas id="categorySalesChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MANAGEMENT CARDS
+                 ================================================= -->
+
+            <div class="grid grid-cols-1
+                        sm:grid-cols-2
+                        lg:grid-cols-3
+                        gap-6">
+
+
+                <!-- USERS -->
+
+                <a href="/admin/users"
+                   class="group bg-white
+                          border border-slate-200
+                          rounded-2xl p-6
+                          hover:shadow-lg
+                          hover:border-blue-300
+                          transition">
+
+                    <div class="w-14 h-14
+                                rounded-2xl
+                                bg-blue-100
+                                text-blue-600
+                                flex items-center justify-center
+                                mb-5">
+
+                        <span class="material-symbols-outlined text-3xl">
+                            group
+                        </span>
+
+                    </div>
+
+
+                    <h4 class="text-lg font-black">
+                        User Management
+                    </h4>
+
+
+                    <p class="text-sm text-slate-500 mt-2">
+                        View customer and user accounts.
+                    </p>
+
+
+                    <div class="flex items-center gap-1
+                                text-blue-600
+                                text-sm font-bold mt-5">
+
+                        Manage Users
+
+                        <span class="material-symbols-outlined
+                                     text-lg
+                                     group-hover:translate-x-1
+                                     transition">
+
+                            arrow_forward
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+              <!-- PRODUCTS -->
+
+<a href="/admin/products"
+   class="group bg-white
+          border border-slate-200
+          rounded-2xl p-6
+          hover:shadow-lg
+          hover:border-green-300
+          transition
+          block">
+
+    <div class="w-14 h-14
+                rounded-2xl
+                bg-green-100
+                text-green-600
+                flex items-center justify-center
+                mb-5">
+
+        <span class="material-symbols-outlined text-3xl">
+            inventory_2
+        </span>
+
+    </div>
+
+
+    <h4 class="text-lg font-black">
+        Product Management
+    </h4>
+
+
+    <p class="text-sm text-slate-500 mt-2">
+        Manage MegaMart products.
+    </p>
+
+
+    <div class="flex items-center gap-1
+                text-green-600
+                text-sm font-bold mt-5">
+
+        Manage Products
+
+        <span class="material-symbols-outlined
+                     text-lg
+                     group-hover:translate-x-1
+                     transition">
+
+            arrow_forward
+
+        </span>
+
+    </div>
+
+</a>
+
+<!-- ORDERS -->
+
+<a href="/admin/orders"
+   class="block bg-white
+          border border-slate-200
+          rounded-2xl p-6
+          hover:shadow-md
+          hover:-translate-y-0.5
+          transition">
+
+    <div class="w-14 h-14
+                rounded-2xl
+                bg-purple-100
+                text-purple-600
+                flex items-center justify-center
+                mb-5">
+
+        <span class="material-symbols-outlined text-3xl">
+            shopping_bag
+        </span>
+
+    </div>
+
+
+    <h4 class="text-lg font-black">
+
+        Order Management
+
+    </h4>
+
+
+    <p class="text-sm text-slate-500 mt-2">
+
+        View and monitor customer orders.
+
+    </p>
+
+
+    <span class="inline-flex
+                 items-center
+                 gap-1
+                 mt-5
+                 text-xs font-bold
+                 text-purple-600">
+
+        Manage Orders
+
+        <span class="material-symbols-outlined text-sm">
+            arrow_forward
+        </span>
+
+    </span>
+
+</a>
+
+
+<!-- CATEGORIES -->
+
+<a href="/admin/categories"
+   class="block bg-white
+          border border-slate-200
+          rounded-2xl p-6
+          hover:shadow-md
+          hover:-translate-y-0.5
+          transition">
+
+    <div class="w-14 h-14
+                rounded-2xl
+                bg-green-100
+                text-green-600
+                flex items-center justify-center
+                mb-5">
+
+        <span class="material-symbols-outlined text-3xl">
+            category
+        </span>
+
+    </div>
+
+    <h4 class="text-lg font-black">
+        Category Management
+    </h4>
+
+    <p class="text-sm text-slate-500 mt-2">
+        Create and manage product categories.
+    </p>
+
+    <span class="inline-flex
+                 items-center
+                 gap-1
+                 mt-5
+                 text-xs
+                 font-bold
+                 text-green-600">
+
+        Manage Categories
+
+        <span class="material-symbols-outlined text-sm">
+            arrow_forward
+        </span>
+
+    </span>
+
+</a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     CHART SCRIPTS
+     ===================================================== -->
+
+<script th:inline="javascript">
+
+    /* =====================================================
+       DATA FROM SPRING BOOT
+       ===================================================== */
+
+    const weeklyLabels =
+        /*[[${weeklyLabels}]]*/ [];
+
+    const weeklySales =
+        /*[[${weeklySales}]]*/ [];
+
+
+    const categoryLabels =
+        /*[[${categoryLabels}]]*/ [];
+
+    const categorySales =
+        /*[[${categorySales}]]*/ [];
+
+
+    /* =====================================================
+       WEEKLY SALES LINE CHART
+       ===================================================== */
+
+    const weeklySalesCtx =
+        document.getElementById(
+            'weeklySalesChart'
+        );
+
+
+    new Chart(
+        weeklySalesCtx,
+        {
+
+            type: 'line',
+
+            data: {
+
+                labels: weeklyLabels,
+
+                datasets: [{
+
+                    label: 'Sales',
+
+                    data: weeklySales,
+
+                    borderWidth: 3,
+
+                    tension: 0.4,
+
+                    fill: false
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       CATEGORY SALES PIE CHART
+       ===================================================== */
+
+    const categorySalesCtx =
+        document.getElementById(
+            'categorySalesChart'
+        );
+
+
+    new Chart(
+        categorySalesCtx,
+        {
+
+            type: 'pie',
+
+            data: {
+
+                labels: categoryLabels,
+
+                datasets: [{
+
+                    data: categorySales,
+
+                    borderWidth: 1
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: 'bottom'
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+</script>
+</body>
+
+</html>

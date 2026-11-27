@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- ===================================================== -->
+
+<!-- HEAD FRAGMENT -->
+
+<!-- ===================================================== -->
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body class="bg-gray-50 min-h-screen">
+
+<!-- ===================================================== -->
+
+<!-- NAVBAR -->
+
+<!-- ===================================================== -->
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="flex">
+
+```
+<!-- ================================================= -->
+<!-- SIDEBAR -->
+<!-- ================================================= -->
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+
+<!-- ================================================= -->
+<!-- MAIN CONTENT -->
+<!-- ================================================= -->
+
+<main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+    <div class="max-w-6xl mx-auto">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <div class="flex flex-col
+                    sm:flex-row
+                    sm:items-center
+                    sm:justify-between
+                    gap-4
+                    mb-8">
+
+
+            <div>
+
+                <div class="flex items-center
+                            gap-2
+                            text-sm
+                            text-gray-500
+                            mb-2">
+
+                    <a href="/notifications"
+                       class="hover:text-pink-600 transition">
+
+                        Notifications
+
+                    </a>
+
+                    <span class="material-symbols-outlined text-sm">
+                        chevron_right
+                    </span>
+
+                    <span>
+                        Order Request
+                    </span>
+
+                </div>
+
+
+                <h1 class="text-3xl sm:text-4xl
+                           font-black
+                           text-gray-800">
+
+                    Order Request
+
+                </h1>
+
+
+                <p class="text-gray-500 mt-1">
+
+                    Review this buyer's order before approval.
+
+                </p>
+
+            </div>
+
+
+            <!-- ORDER NUMBER -->
+
+            <div class="bg-white
+                        rounded-2xl
+                        shadow-sm
+                        border
+                        border-gray-200
+                        px-5
+                        py-3
+                        text-right">
+
+                <p class="text-xs
+                          uppercase
+                          tracking-wider
+                          text-gray-500
+                          font-bold">
+
+                    Order Number
+
+                </p>
+
+                <p class="text-xl
+                          font-black
+                          text-pink-600"
+                   th:text="${'#' + order.orderId}">
+
+                    #81
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- BUYER INFORMATION -->
+        <!-- ================================================= -->
+
+        <div class="bg-white
+                    rounded-3xl
+                    shadow-lg
+                    p-6 sm:p-8
+                    mb-6">
+
+
+            <div class="flex items-center
+                        gap-3
+                        mb-6">
+
+                <div class="w-11 h-11
+                            rounded-xl
+                            bg-pink-100
+                            flex items-center
+                            justify-center">
+
+                    <span class="material-symbols-outlined
+                                 text-pink-600">
+
+                        person
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <h2 class="text-xl
+                               font-black
+                               text-gray-800">
+
+                        Buyer Information
+
+                    </h2>
+
+                    <p class="text-sm text-gray-500">
+
+                        Customer details for this order
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid
+                        grid-cols-1
+                        md:grid-cols-2
+                        gap-5">
+
+
+                <!-- BUYER NAME -->
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Buyer Name
+
+                    </p>
+
+                    <p class="font-bold
+                              text-gray-800
+                              mt-1"
+                       th:text="${order.customerName}">
+
+                        Aung Aung
+
+                    </p>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Email
+
+                    </p>
+
+                    <p class="font-bold
+                              text-gray-800
+                              mt-1
+                              break-all"
+                       th:text="${order.email}">
+
+                        customer@example.com
+
+                    </p>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Phone
+
+                    </p>
+
+                    <p class="font-bold
+                              text-gray-800
+                              mt-1"
+                       th:text="${order.phone}">
+
+                        +95 912345678
+
+                    </p>
+
+                </div>
+
+
+                <!-- ORDER DATE -->
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Order Date
+
+                    </p>
+
+                    <p class="font-bold
+                              text-gray-800
+                              mt-1"
+                       th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, hh:mm a')}">
+
+                        08 Aug 2026, 02:30 PM
+
+                    </p>
+
+                </div>
+
+
+                <!-- DELIVERY ADDRESS -->
+
+                <div class="md:col-span-2">
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Delivery Address
+
+                    </p>
+
+                    <p class="font-bold
+                              text-gray-800
+                              mt-1"
+                       th:text="${order.deliveryAddress}">
+
+                        Mandalay, Chanmyathazi Township
+
+                    </p>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Payment Method
+
+                    </p>
+
+                    <div class="flex items-center
+                                gap-2
+                                mt-1">
+
+                        <span class="material-symbols-outlined
+                                     text-pink-600">
+
+                            payments
+
+                        </span>
+
+                        <span class="font-bold
+                                     text-gray-800">
+
+                            Cash on Delivery
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div>
+
+                    <p class="text-xs
+                              uppercase
+                              tracking-wider
+                              font-bold
+                              text-gray-500">
+
+                        Order Status
+
+                    </p>
+
+
+                    <span th:if="${order.status == 'PENDING'}"
+                          class="inline-flex
+                                 items-center
+                                 gap-1
+                                 mt-1
+                                 px-3 py-1
+                                 rounded-full
+                                 text-xs
+                                 font-black
+                                 bg-amber-100
+                                 text-amber-700">
+
+                        <span class="material-symbols-outlined text-sm">
+                            schedule
+                        </span>
+
+                        PENDING
+
+                    </span>
+
+
+                    <span th:if="${order.status == 'CONFIRMED'}"
+                          class="inline-flex
+                                 items-center
+                                 gap-1
+                                 mt-1
+                                 px-3 py-1
+                                 rounded-full
+                                 text-xs
+                                 font-black
+                                 bg-green-100
+                                 text-green-700">
+
+                        <span class="material-symbols-outlined text-sm">
+                            check_circle
+                        </span>
+
+                        CONFIRMED
+
+                    </span>
+
+
+                    <span th:if="${order.status == 'CANCELLED'}"
+                          class="inline-flex
+                                 items-center
+                                 gap-1
+                                 mt-1
+                                 px-3 py-1
+                                 rounded-full
+                                 text-xs
+                                 font-black
+                                 bg-red-100
+                                 text-red-700">
+
+                        <span class="material-symbols-outlined text-sm">
+                            cancel
+                        </span>
+
+                        CANCELLED
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- ORDERED PRODUCTS -->
+        <!-- ================================================= -->
+
+        <div class="bg-white
+                    rounded-3xl
+                    shadow-lg
+                    overflow-hidden
+                    mb-6">
+
+
+            <div class="p-6 sm:p-8
+                        border-b
+                        border-gray-200">
+
+                <div class="flex items-center
+                            gap-3">
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-pink-100
+                                flex items-center
+                                justify-center">
+
+                        <span class="material-symbols-outlined
+                                     text-pink-600">
+
+                            shopping_basket
+
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="text-xl
+                                   font-black
+                                   text-gray-800">
+
+                            Ordered Products
+
+                        </h2>
+
+                        <p class="text-sm
+                                  text-gray-500">
+
+                            Products included in this order
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DESKTOP TABLE -->
+
+            <div class="hidden md:block
+                        overflow-x-auto">
+
+                <table class="w-full">
+
+                    <thead class="bg-gray-50">
+
+                    <tr class="text-left">
+
+                        <th class="p-4
+                                   text-sm
+                                   font-black
+                                   text-gray-700">
+
+                            Product
+
+                        </th>
+
+                        <th class="p-4
+                                   text-sm
+                                   font-black
+                                   text-gray-700">
+
+                            Status
+
+                        </th>
+
+                        <th class="p-4
+                                   text-sm
+                                   font-black
+                                   text-gray-700">
+
+                            Quantity
+
+                        </th>
+
+                        <th class="p-4
+                                   text-sm
+                                   font-black
+                                   text-gray-700">
+
+                            Unit Price
+
+                        </th>
+
+                        <th class="p-4
+                                   text-sm
+                                   font-black
+                                   text-gray-700
+                                   text-right">
+
+                            Total
+
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr th:each="item : ${order.orderItems}"
+                        class="border-b
+                               border-gray-100
+                               last:border-0
+                               hover:bg-gray-50
+                               transition">
+
+
+                        <!-- PRODUCT -->
+
+                        <td class="p-4">
+
+                            <p class="font-bold
+                                      text-gray-800"
+                               th:text="${item.productName}">
+
+                                Tomato
+
+                            </p>
+
+                            <p class="text-xs
+                                      text-gray-500
+                                      mt-1"
+                               th:text="${item.sellerName}">
+
+                                Seller
+
+                            </p>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td class="p-4">
+
+
+                            <span
+                                th:if="${item.product.status == 'IN_STOCK'}"
+                                class="inline-flex
+                                       px-3 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-black
+                                       bg-green-100
+                                       text-green-700">
+
+                                IN STOCK
+
+                            </span>
+
+
+                            <span
+                                th:if="${item.product.status == 'DISCOUNT'}"
+                                class="inline-flex
+                                       px-3 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-black
+                                       bg-pink-100
+                                       text-pink-700">
+
+                                DISCOUNT
+
+                            </span>
+
+
+                            <span
+                                th:if="${item.product.status == 'PRE_ORDER'
+                                       || item.product.status == 'PREORDER'}"
+                                class="inline-flex
+                                       px-3 py-1
+                                       rounded-full
+                                       text-xs
+                                       font-black
+                                       bg-amber-100
+                                       text-amber-700">
+
+                                PREORDER
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- QUANTITY -->
+
+                        <td class="p-4
+                                   font-bold
+                                   text-gray-800"
+                            th:text="${item.quantity}">
+
+                            3
+
+                        </td>
+
+
+                        <!-- UNIT PRICE -->
+
+                        <td class="p-4
+                                   text-gray-700"
+                            th:text="${item.unitPrice + ' MMK'}">
+
+                            2,000 MMK
+
+                        </td>
+
+
+                        <!-- TOTAL -->
+
+                        <td class="p-4
+                                   text-right
+                                   font-black
+                                   text-gray-800"
+                            th:text="${item.totalPrice + ' MMK'}">
+
+                            6,000 MMK
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- MOBILE PRODUCTS -->
+
+            <div class="md:hidden
+                        divide-y
+                        divide-gray-100">
+
+                <div th:each="item : ${order.orderItems}"
+                     class="p-5">
+
+
+                    <div class="flex
+                                justify-between
+                                items-start
+                                gap-3">
+
+
+                        <div>
+
+                            <p class="font-black
+                                      text-gray-800"
+                               th:text="${item.productName}">
+
+                                Tomato
+
+                            </p>
+
+                            <p class="text-sm
+                                      text-gray-500
+                                      mt-1">
+
+                                Quantity:
+
+                                <span class="font-bold"
+                                      th:text="${item.quantity}">
+
+                                    3
+
+                                </span>
+
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            th:if="${item.product.status == 'IN_STOCK'}"
+                            class="px-2 py-1
+                                   rounded-full
+                                   text-[10px]
+                                   font-black
+                                   bg-green-100
+                                   text-green-700">
+
+                            IN STOCK
+
+                        </span>
+
+
+                        <span
+                            th:if="${item.product.status == 'DISCOUNT'}"
+                            class="px-2 py-1
+                                   rounded-full
+                                   text-[10px]
+                                   font-black
+                                   bg-pink-100
+                                   text-pink-700">
+
+                            DISCOUNT
+
+                        </span>
+
+
+                        <span
+                            th:if="${item.product.status == 'PRE_ORDER'
+                                   || item.product.status == 'PREORDER'}"
+                            class="px-2 py-1
+                                   rounded-full
+                                   text-[10px]
+                                   font-black
+                                   bg-amber-100
+                                   text-amber-700">
+
+                            PREORDER
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="flex
+                                justify-between
+                                mt-3
+                                text-sm">
+
+                        <span class="text-gray-500">
+                            Unit Price
+                        </span>
+
+                        <span class="font-bold"
+                              th:text="${item.unitPrice + ' MMK'}">
+
+                            2,000 MMK
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="flex
+                                justify-between
+                                mt-1">
+
+                        <span class="font-bold
+                                     text-gray-700">
+
+                            Item Total
+
+                        </span>
+
+                        <span class="font-black
+                                     text-pink-600"
+                              th:text="${item.totalPrice + ' MMK'}">
+
+                            6,000 MMK
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ORDER TOTAL -->
+
+            <div class="p-6 sm:p-8
+                        border-t
+                        border-gray-200
+                        bg-gray-50">
+
+
+                <div class="max-w-md
+                            ml-auto
+                            space-y-3">
+
+
+                    <!-- SUBTOTAL -->
+
+                    <div class="flex
+                                justify-between
+                                text-sm">
+
+                        <span class="text-gray-500">
+                            Subtotal
+                        </span>
+
+                        <span class="font-bold"
+                              th:text="${order.subtotal + ' MMK'}">
+
+                            0 MMK
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- DELIVERY -->
+
+                    <div class="flex
+                                justify-between
+                                text-sm">
+
+                        <span class="text-gray-500">
+                            Delivery Fee
+                        </span>
+
+                        <span class="font-bold"
+                              th:text="${order.deliveryFee + ' MMK'}">
+
+                            0 MMK
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PACKAGING -->
+
+                    <div class="flex
+                                justify-between
+                                text-sm">
+
+                        <span class="text-gray-500">
+                            Packaging Tax
+                        </span>
+
+                        <span class="font-bold"
+                              th:text="${order.packagingTax + ' MMK'}">
+
+                            0 MMK
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- TOTAL -->
+
+                    <div class="border-t
+                                border-gray-200
+                                pt-4
+                                mt-3
+                                flex
+                                justify-between
+                                items-center">
+
+                        <span class="font-black
+                                     text-lg
+                                     text-gray-800">
+
+                            Total Amount
+
+                        </span>
+
+                        <span class="font-black
+                                     text-2xl
+                                     text-pink-600"
+                              th:text="${order.totalAmount + ' MMK'}">
+
+                            9,000 MMK
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- SELLER DECISION -->
+        <!-- ================================================= -->
+
+        <div th:if="${order.status == 'PENDING'}"
+             class="bg-white
+                    rounded-3xl
+                    shadow-lg
+                    p-6 sm:p-8
+                    mb-8">
+
+
+            <div class="flex items-start
+                        gap-3
+                        mb-6">
+
+                <div class="w-11 h-11
+                            rounded-xl
+                            bg-pink-100
+                            flex items-center
+                            justify-center
+                            shrink-0">
+
+                    <span class="material-symbols-outlined
+                                 text-pink-600">
+
+                        edit_calendar
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <h2 class="text-xl
+                               font-black
+                               text-gray-800">
+
+                        Order Decision
+
+                    </h2>
+
+                    <p class="text-sm
+                              text-gray-500
+                              mt-1">
+
+                        Select a delivery date and approve
+                        the order, or cancel the request.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- APPROVE FORM -->
+
+            <form
+                th:action="@{/orders/confirm/{id}(id=${order.orderId})}"
+                method="post">
+
+
+                <!-- CSRF -->
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+
+                <!-- DELIVERY DATE -->
+
+                <div class="mb-6">
+
+                    <label
+                        for="deliveryDate"
+                        class="block
+                               text-sm
+                               font-black
+                               text-gray-700
+                               mb-2">
+
+                        Delivery Date
+
+                    </label>
+
+
+                    <div class="relative">
+
+                        <span
+                            class="material-symbols-outlined
+                                   absolute
+                                   left-3
+                                   top-1/2
+                                   -translate-y-1/2
+                                   text-gray-400">
+
+                            calendar_month
+
+                        </span>
+
+
+                        <input
+                            id="deliveryDate"
+                            type="date"
+                            name="deliveryDate"
+                            required
+                            class="w-full
+                                   border
+                                   border-gray-300
+                                   rounded-xl
+                                   p-3
+                                   pl-11
+                                   bg-gray-50
+                                   focus:outline-none
+                                   focus:border-pink-500
+                                   focus:ring-2
+                                   focus:ring-pink-200">
+
+                    </div>
+
+
+                    <p class="text-xs
+                              text-gray-500
+                              mt-2">
+
+                        Choose the date when the buyer should
+                        receive this order.
+
+                    </p>
+
+                </div>
+
+<!-- PREORDER WAITING TIME -->
+<div
+    th:if="${order.orderItems.?[product.status == 'PREORDER' || product.status == 'PRE_ORDER'].size() > 0}"
+    class="mb-6"
+>
+
+    <label
+        for="preorderWaitingDays"
+        class="block
+               text-sm
+               font-black
+               text-gray-700
+               mb-2"
+    >
+        Preorder Waiting Time
+    </label>
+
+    <div class="relative">
+
+        <span
+            class="material-symbols-outlined
+                   absolute
+                   left-3
+                   top-1/2
+                   -translate-y-1/2
+                   text-gray-400"
+        >
+            schedule
+        </span>
+
+        <div id="preorderWaitingTimeField">
+
+    <div class="relative">
+
+        <input
+            type="number"
+            id="preorderWaitingDays"
+            name="preorderWaitingDays"
+            min="1"
+            step="1"
+            placeholder="Enter waiting time"
+            required
+            class="w-full
+                   border
+                   border-gray-300
+                   rounded-xl
+                   p-3
+                   pr-16
+                   bg-gray-50
+                   focus:outline-none
+                   focus:border-pink-500
+                   focus:ring-2
+                   focus:ring-pink-200">
+
+        <span
+            class="absolute
+                   right-4
+                   top-1/2
+                   -translate-y-1/2
+                   text-gray-500
+                   font-medium">
+
+            Days
+
+        </span>
+
+    </div>
+
+    <p class="text-xs text-gray-500 mt-2">
+        Enter the number of days the buyer must wait for the preorder item.
+    </p>
+
+</div>
+    </div>
+
+    <p class="text-xs text-gray-500 mt-2">
+        This order contains a preorder product.
+        Select the waiting period before approving the order.
+    </p>
+
+</div>
+
+                <!-- BUTTONS -->
+
+                <div class="grid
+                            grid-cols-1
+                            sm:grid-cols-2
+                            gap-3">
+
+
+                    <!-- CANCEL -->
+
+                    <button
+                        type="button"
+                        onclick="confirmCancel()"
+                        class="w-full
+                               flex
+                               items-center
+                               justify-center
+                               gap-2
+                               bg-red-50
+                               text-red-700
+                               border
+                               border-red-200
+                               px-5
+                               py-3
+                               rounded-xl
+                               font-black
+                               hover:bg-red-100
+                               transition">
+
+                        <span class="material-symbols-outlined">
+                            cancel
+                        </span>
+
+                        Cancel Order
+
+                    </button>
+
+
+                    <!-- APPROVE -->
+
+                    <button
+                        type="submit"
+                        class="w-full
+                               flex
+                               items-center
+                               justify-center
+                               gap-2
+                               bg-green-600
+                               text-white
+                               px-5
+                               py-3
+                               rounded-xl
+                               font-black
+                               hover:bg-green-700
+                               transition">
+
+                        <span class="material-symbols-outlined">
+                            check_circle
+                        </span>
+
+                        Approve Order
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+
+            <!-- CANCEL FORM -->
+
+            <form
+                id="cancelForm"
+                th:action="@{/orders/cancel/{id}(id=${order.orderId})}"
+                method="post"
+                class="hidden">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+            </form>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- CONFIRMED -->
+        <!-- ================================================= -->
+
+        <div th:if="${order.status == 'CONFIRMED'}"
+             class="bg-green-50
+                    border
+                    border-green-200
+                    rounded-3xl
+                    p-6
+                    sm:p-8
+                    mb-8">
+
+
+            <div class="flex items-start
+                        gap-4">
+
+
+                <span class="material-symbols-outlined
+                             text-green-600
+                             text-3xl">
+
+                    check_circle
+
+                </span>
+
+
+                <div>
+
+                    <h3 class="font-black
+                               text-green-800
+                               text-lg">
+
+                        Order Confirmed
+
+                    </h3>
+
+
+                    <p class="text-sm
+                              text-green-700
+                              mt-1">
+
+                        The buyer has been notified.
+
+                    </p>
+
+
+                    <!-- DELIVERY DATE -->
+
+                    <p th:if="${order.deliveryDate != null}"
+                       class="text-sm
+                              text-green-700
+                              mt-3
+                              font-bold">
+
+                        Delivery Date:
+
+                        <span
+                            th:text="${#temporals.format(order.deliveryDate, 'dd MMM yyyy')}">
+
+                            15 Aug 2026
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- CANCELLED -->
+        <!-- ================================================= -->
+
+        <div th:if="${order.status == 'CANCELLED'}"
+             class="bg-red-50
+                    border
+                    border-red-200
+                    rounded-3xl
+                    p-6
+                    sm:p-8
+                    mb-8">
+
+
+            <div class="flex items-start
+                        gap-4">
+
+
+                <span class="material-symbols-outlined
+                             text-red-600
+                             text-3xl">
+
+                    cancel
+
+                </span>
+
+
+                <div>
+
+                    <h3 class="font-black
+                               text-red-800
+                               text-lg">
+
+                        Order Cancelled
+
+                    </h3>
+
+
+                    <p class="text-sm
+                              text-red-700
+                              mt-1">
+
+                        The buyer has been notified.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- BACK BUTTON -->
+        <!-- ================================================= -->
+
+        <div class="flex justify-center mb-8">
+
+            <a href="/notifications"
+               class="inline-flex
+                      items-center
+                      gap-2
+                      px-5
+                      py-3
+                      rounded-xl
+                      border
+                      border-gray-300
+                      bg-white
+                      font-bold
+                      text-gray-600
+                      hover:bg-gray-50
+                      hover:text-pink-600
+                      transition">
+
+                <span class="material-symbols-outlined">
+                    arrow_back
+                </span>
+
+                Back to Notifications
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</main>
+```
+
+</div>
+
+<!-- ===================================================== -->
+
+<!-- FOOTER -->
+
+<!-- ===================================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- ===================================================== -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ===================================================== -->
+
+<script>
+
+function confirmCancel() {
+
+    const confirmed = confirm(
+        "Are you sure you want to cancel this order?"
+    );
+
+    if (confirmed) {
+
+        document
+            .getElementById("cancelForm")
+            .submit();
+
+    }
+
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const dateInput =
+            document.getElementById("deliveryDate");
+
+
+        if (dateInput) {
+
+            const today =
+                new Date();
+
+
+            const year =
+                today.getFullYear();
+
+
+            const month =
+                String(
+                    today.getMonth() + 1
+                ).padStart(2, "0");
+
+
+            const day =
+                String(
+                    today.getDate()
+                ).padStart(2, "0");
+
+
+            dateInput.min =
+                year + "-" +
+                month + "-" +
+                day;
+
+        }
+
+    }
+
+);
+
+</script>
+
+</body>
+
+</html>

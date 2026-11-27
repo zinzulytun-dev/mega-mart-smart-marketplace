@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head">
+
+    <meta charset="utf-8">
+
+    <meta
+        content="width=device-width, initial-scale=1.0"
+        name="viewport">
+
+    <!-- CSRF -->
+    <meta
+        name="_csrf"
+        th:content="${_csrf.token}">
+
+    <meta
+        name="_csrf_header"
+        th:content="${_csrf.headerName}">
+
+    <title>MegaMart | Digital Smart Marketplace</title>
+
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+    <!-- Inter -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- ===================================================== -->
+    <!-- TAILWIND CONFIGURATION -->
+    <!-- Shan State + Myanmar Inspired MegaMart Theme -->
+    <!-- ===================================================== -->
+
+    <script id="tailwind-config">
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        /* ============================= */
+                        /* PRIMARY - SHAN BLUE */
+                        /* ============================= */
+
+                        "primary": "#174A5B",
+
+                        "primary-container": "#246B7A",
+
+                        "on-primary": "#FFFFFF",
+
+                        "on-primary-container": "#F4FBFC",
+
+                        "primary-fixed": "#B9E8F0",
+
+                        "primary-fixed-dim": "#8BCBD7",
+
+                        "on-primary-fixed": "#062B35",
+
+                        "on-primary-fixed-variant": "#0F4050",
+
+
+                        /* ============================= */
+                        /* SECONDARY - MYANMAR GOLD */
+                        /* ============================= */
+
+                        "secondary": "#B8860B",
+
+                        "secondary-container": "#D4A72C",
+
+                        "on-secondary": "#FFFFFF",
+
+                        "on-secondary-container": "#FFF8E5",
+
+                        "secondary-fixed": "#FFE7A3",
+
+                        "secondary-fixed-dim": "#E8C76A",
+
+                        "on-secondary-fixed": "#3B2A00",
+
+                        "on-secondary-fixed-variant": "#735500",
+
+
+                        /* ============================= */
+                        /* TERTIARY - TERRACOTTA */
+                        /* ============================= */
+
+                        "tertiary": "#A34F3D",
+
+                        "tertiary-container": "#C86B55",
+
+                        "on-tertiary": "#FFFFFF",
+
+                        "on-tertiary-container": "#FFF8F5",
+
+                        "tertiary-fixed": "#FFDAD0",
+
+                        "tertiary-fixed-dim": "#E9AA9A",
+
+                        "on-tertiary-fixed": "#3B1109",
+
+                        "on-tertiary-fixed-variant": "#703426",
+
+
+                        /* ============================= */
+                        /* BACKGROUND */
+                        /* ============================= */
+
+                        "background": "#FAF7F0",
+
+                        "on-background": "#1B1C1A",
+
+
+                        /* ============================= */
+                        /* SURFACE */
+                        /* ============================= */
+
+                        "surface": "#FAF7F0",
+
+                        "surface-bright": "#FFFDF8",
+
+                        "surface-dim": "#DDD9D0",
+
+                        "surface-container-lowest": "#FFFFFF",
+
+                        "surface-container-low": "#F5F1E8",
+
+                        "surface-container": "#EEEAE0",
+
+                        "surface-container-high": "#E7E2D8",
+
+                        "surface-container-highest": "#DDD8CD",
+
+                        "surface-variant": "#E4DFD5",
+
+                        "on-surface": "#1B1C1A",
+
+                        "on-surface-variant": "#55534C",
+
+
+                        /* ============================= */
+                        /* OUTLINE */
+                        /* ============================= */
+
+                        "outline": "#7B776D",
+
+                        "outline-variant": "#D0C9BC",
+
+
+                        /* ============================= */
+                        /* ERROR */
+                        /* ============================= */
+
+                        "error": "#BA1A1A",
+
+                        "on-error": "#FFFFFF",
+
+                        "error-container": "#FFDAD6",
+
+                        "on-error-container": "#93000A",
+
+
+                        /* ============================= */
+                        /* INVERSE */
+                        /* ============================= */
+
+                        "inverse-surface": "#30312E",
+
+                        "inverse-on-surface": "#F2F0E9",
+
+                        "inverse-primary": "#8BCBD7",
+
+
+                        /* ============================= */
+                        /* TEXTILE / BRAND COLORS */
+                        /* ============================= */
+
+                        "shan-blue": "#174A5B",
+
+                        "shan-blue-light": "#246B7A",
+
+                        "myanmar-gold": "#B8860B",
+
+                        "myanmar-gold-light": "#D4A72C",
+
+                        "terracotta": "#A34F3D",
+
+                        "terracotta-light": "#C86B55",
+
+                        "jade-green": "#387A63",
+
+                        "jade-green-light": "#5E9C82",
+
+                        "warm-cream": "#FAF7F0",
+
+                        "rice-white": "#FFFDF8"
+
+                    },
+
+
+                    /* ============================= */
+                    /* BORDER RADIUS */
+                    /* ============================= */
+
+                    borderRadius: {
+
+                        "DEFAULT": "0.5rem",
+
+                        "lg": "0.75rem",
+
+                        "xl": "1rem",
+
+                        "2xl": "1.25rem",
+
+                        "3xl": "1.5rem",
+
+                        "full": "9999px"
+
+                    },
+
+
+                    /* ============================= */
+                    /* SPACING */
+                    /* ============================= */
+
+                    spacing: {
+
+                        "gutter": "16px",
+
+                        "stack-lg": "24px",
+
+                        "container-padding-desktop": "24px",
+
+                        "stack-md": "12px",
+
+                        "base": "8px",
+
+                        "stack-sm": "4px",
+
+                        "container-padding-mobile": "16px"
+
+                    },
+
+
+                    /* ============================= */
+                    /* FONTS */
+                    /* ============================= */
+
+                    fontFamily: {
+
+                        "body-lg": ["Inter"],
+
+                        "label-caps": ["Inter"],
+
+                        "headline-lg": ["Inter"],
+
+                        "title-md": ["Inter"],
+
+                        "headline-lg-mobile": ["Inter"],
+
+                        "display-lg": ["Inter"],
+
+                        "body-sm": ["Inter"]
+
+                    },
+
+
+                    /* ============================= */
+                    /* FONT SIZES */
+                    /* ============================= */
+
+                    fontSize: {
+
+                        "body-lg": [
+                            "16px",
+                            {
+                                lineHeight: "24px",
+                                fontWeight: "400"
+                            }
+                        ],
+
+                        "label-caps": [
+                            "12px",
+                            {
+                                lineHeight: "16px",
+                                letterSpacing: "0.05em",
+                                fontWeight: "600"
+                            }
+                        ],
+
+                        "headline-lg": [
+                            "32px",
+                            {
+                                lineHeight: "40px",
+                                letterSpacing: "-0.01em",
+                                fontWeight: "700"
+                            }
+                        ],
+
+                        "title-md": [
+                            "20px",
+                            {
+                                lineHeight: "28px",
+                                fontWeight: "600"
+                            }
+                        ],
+
+                        "headline-lg-mobile": [
+                            "24px",
+                            {
+                                lineHeight: "32px",
+                                fontWeight: "700"
+                            }
+                        ],
+
+                        "display-lg": [
+                            "48px",
+                            {
+                                lineHeight: "56px",
+                                letterSpacing: "-0.02em",
+                                fontWeight: "700"
+                            }
+                        ],
+
+                        "body-sm": [
+                            "14px",
+                            {
+                                lineHeight: "20px",
+                                fontWeight: "400"
+                            }
+                        ]
+
+                    }
+
+                }
+
+            }
+
+        };
+
+    </script>
+
+
+    <!-- ===================================================== -->
+    <!-- GLOBAL STYLES -->
+    <!-- ===================================================== -->
+
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF7F0;
+        }
+
+
+        /* Material Icons */
+
+        .material-symbols-outlined {
+
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24;
+
+            display: inline-block;
+
+            line-height: 1;
+
+            text-transform: none;
+
+            letter-spacing: normal;
+
+            word-wrap: normal;
+
+            white-space: nowrap;
+
+            direction: ltr;
+        }
+
+
+        /* Hide scrollbar */
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+
+            -ms-overflow-style: none;
+
+            scrollbar-width: none;
+        }
+
+
+        /* ================================================= */
+        /* MEGAMART CARD */
+        /* ================================================= */
+
+        .card-border {
+
+            border: 1px solid #E4DFD5;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .card-border:hover {
+
+            border-color: #B8860B;
+
+            box-shadow:
+                0 8px 24px rgba(23, 74, 91, 0.08);
+        }
+
+
+        /* ================================================= */
+        /* SHAN STYLE CARD */
+        /* ================================================= */
+
+        .shan-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #FFFFFF 0%,
+                    #FAF7F0 100%
+                );
+
+            border: 1px solid #D0C9BC;
+
+            border-radius: 1rem;
+        }
+
+
+        /* ================================================= */
+        /* GOLD ACCENT */
+        /* ================================================= */
+
+        .gold-accent {
+
+            color: #B8860B;
+        }
+
+
+        .gold-border {
+
+            border-color: #D4A72C;
+        }
+
+
+        /* ================================================= */
+        /* FORM FOCUS */
+        /* ================================================= */
+
+        .form-input-focus:focus {
+
+            outline: none;
+
+            border-color: #174A5B;
+
+            box-shadow:
+                0 0 0 3px rgba(23, 74, 91, 0.12);
+        }
+
+
+        /* ================================================= */
+        /* CUSTOM RADIO */
+        /* ================================================= */
+
+        .custom-radio:checked {
+
+            background-color: #174A5B;
+
+            border-color: #174A5B;
+        }
+
+
+        /* ================================================= */
+        /* GLASS */
+        /* ================================================= */
+
+        .glass-blur {
+
+            backdrop-filter: blur(12px);
+
+            background:
+                rgba(255, 253, 248, 0.86);
+
+            border-bottom:
+                1px solid rgba(208, 201, 188, 0.6);
+        }
+
+
+        /* ================================================= */
+        /* BENTO GRID */
+        /* ================================================= */
+
+        .bento-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(280px, 1fr)
+                );
+
+            gap: 24px;
+        }
+
+    </style>
+
+</head>

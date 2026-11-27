@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MegaMart - OTP Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#ffb2b9",
+                    "surface-bright": "#fcf9f8",
+                    "inverse-primary": "#ffb2b9",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#ad2d47",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#d1c3c8",
+                    "surface-variant": "#e4e2e1",
+                    "secondary-fixed-dim": "#ffb2bf",
+                    "on-primary-fixed": "#400010",
+                    "tertiary": "#63595d",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-low": "#f6f3f2",
+                    "outline": "#8b7072",
+                    "tertiary-container": "#7d7276",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f3f0f0",
+                    "outline-variant": "#dfbfc1",
+                    "on-secondary-container": "#fffbff",
+                    "on-tertiary-fixed-variant": "#4e4448",
+                    "on-tertiary-container": "#fffbff",
+                    "on-background": "#1b1c1c",
+                    "on-surface-variant": "#584143",
+                    "background": "#fcf9f8",
+                    "primary": "#aa2b45",
+                    "surface-container-highest": "#e4e2e1",
+                    "inverse-surface": "#303030",
+                    "surface": "#fcf9f8",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-fixed": "#3f0016",
+                    "on-secondary-fixed-variant": "#90003b",
+                    "secondary-fixed": "#ffd9de",
+                    "on-primary-fixed-variant": "#8c1231",
+                    "secondary": "#b7004d",
+                    "on-tertiary-fixed": "#211a1d",
+                    "secondary-container": "#de2264",
+                    "tertiary-fixed": "#eddfe4",
+                    "surface-dim": "#dcd9d9",
+                    "primary-fixed": "#ffdadc",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "surface-container": "#f0eded",
+                    "primary-container": "#cb445c",
+                    "on-surface": "#1b1c1c",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-md": "12px",
+                    "container-padding-mobile": "16px",
+                    "base": "8px",
+                    "stack-sm": "4px",
+                    "container-padding-desktop": "24px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .otp-input:focus {
+            outline: none;
+            border-color: #aa2b45; /* Soft Rose Pink / primary */
+            box-shadow: 0 0 0 2px rgba(170, 43, 69, 0.1);
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-lg text-on-surface">
+<!-- Background Layer (The Registration Screen - blurred and disabled) -->
+<div aria-hidden="true" class="fixed inset-0 overflow-hidden bg-surface">
+<!-- Header -->
+<header class="bg-surface dark:bg-surface-container-lowest text-primary dark:text-primary-fixed-dim font-headline-lg-mobile text-headline-lg-mobile docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center px-container-padding-mobile h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer">arrow_back</span>
+<span class="font-display-lg text-display-lg font-bold text-primary dark:text-inverse-primary">MegaMart</span>
+</div>
+<button class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-low transition-colors px-3 py-1 rounded-full">Guest</button>
+</header>
+<!-- Mock Form Content -->
+<main class="p-container-padding-mobile mt-16 space-y-stack-lg max-w-md mx-auto">
+<div class="space-y-stack-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Create Account</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Join the MegaMart community today.</p>
+</div>
+<div class="space-y-stack-md">
+<div class="space-y-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Full Name</label>
+<input class="w-full bg-[#FAFAFA] border border-outline-variant rounded-lg px-4 py-3 outline-none" disabled="" type="text" value="Alex Johnson"/>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Email Address</label>
+<input class="w-full bg-[#FAFAFA] border border-outline-variant rounded-lg px-4 py-3 outline-none" disabled="" type="email" value="alex.j@example.com"/>
+</div>
+<div class="space-y-stack-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Password</label>
+<input class="w-full bg-[#FAFAFA] border border-outline-variant rounded-lg px-4 py-3 outline-none" disabled="" type="password" value="********"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-title-md text-title-md py-4 rounded-xl shadow-lg opacity-50 cursor-not-allowed">
+            Sign Up
+        </button>
+</main>
+</div>
+<!-- OTP Overlay -->
+<div id="otp-modal"
+     th:if="${showOtp}"
+     class="fixed inset-0 z-[60]
+            bg-on-background/40
+            backdrop-blur-custom
+            flex items-center justify-center
+            p-6 md:p-12">
+
+
+    <!-- OTP CARD -->
+    <div class="bg-surface-container-lowest 
+                w-full max-w-lg 
+                rounded-2xl
+                border border-outline-variant
+                shadow-2xl
+                p-8 md:p-12
+                flex flex-col items-center">
+
+
+        <!-- Icon -->
+
+        <div class="w-20 h-20 md:w-24 md:h-24
+                    bg-primary-fixed
+                    rounded-full
+                    flex items-center justify-center
+                    mb-8">
+
+            <span class="material-symbols-outlined
+                         text-primary text-5xl">
+
+                mark_email_read
+
+            </span>
+
+        </div>
+
+
+
+        <!-- Title -->
+
+        <div class="text-center space-y-4 mb-10">
+
+            <h2 class="font-headline-lg text-on-surface">
+                Enter Verification Code
+            </h2>
+
+
+            <p class="text-on-surface-variant max-w-sm">
+                We've sent a 6-digit verification code to your email.
+            </p>
+
+        </div>
+
+
+
+
+        <!-- OTP FORM -->
+
+        <form th:action="@{/verify-otp}"
+              method="post"
+              class="w-full">
+
+
+            <input type="hidden"
+                   id="otpCode"
+                   name="otpCode">
+
+
+
+            <div class="grid grid-cols-6 gap-3 mb-10">
+
+
+                <input class="otp-input w-full aspect-square text-center border rounded-xl"
+                       maxlength="1"
+                       type="text"
+                       autofocus>
+
+
+                <input class="otp-input w-full aspect-square text-center border rounded-xl"
+                       maxlength="1"
+                       type="text">
+
+
+                <input class="otp-input w-full aspect-square text-center border rounded-xl"
+                       maxlength="1"
+                       type="text">
+
+
+                <input class="otp-input w-full aspect-square text-center border rounded-xl"
+                       maxlength="1"
+                       type="text">
+
+
+                <input class="otp-input w-full aspect-square text-center border rounded-xl"
+                       maxlength="1"
+                       type="text">
+
+
+                <input class="otp-input w-full aspect-square text-center border rounded-xl"
+                       maxlength="1"
+                       type="text">
+
+
+            </div>
+
+
+
+
+            <div class="mb-10 flex justify-center gap-2">
+
+                <span class="material-symbols-outlined">
+                    schedule
+                </span>
+
+                <p>
+                    Resend Code in
+                    <span id="timer-val">
+                        60
+                    </span>s
+                </p>
+
+            </div>
+
+
+
+
+            <button type="submit"
+                    class="w-full bg-primary
+                           text-on-primary
+                           py-5
+                           rounded-xl">
+
+                Verify and Continue
+
+            </button>
+
+
+
+            <button type="button"
+                    class="w-full mt-4">
+
+                Cancel Verification
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+<!-- Micro-interaction Script -->
+<script>
+    // Timer Logic
+    let seconds = 60;
+    const timerSpan = document.getElementById('timer-val');
+    const interval = setInterval(() => {
+        seconds--;
+        if (seconds >= 0) {
+            timerSpan.textContent = seconds;
+        } else {
+            clearInterval(interval);
+            timerSpan.parentElement.innerHTML = '<span class="text-primary font-bold cursor-pointer hover:underline">Resend Code</span>';
+        }
+    }, 1000);
+
+    // OTP Input Auto-Focus Logic
+    const inputs = document.querySelectorAll('.otp-input');
+    inputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+            if (e.target.value.length > 0 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+        
+        // Prevent non-numeric input for cleaner UX
+        input.addEventListener('keypress', (e) => {
+            if (!/[0-9]/.test(e.key)) {
+                e.preventDefault();
+            }
+        });
+    });
+    document.querySelector("form")
+    .addEventListener("submit", function () {
+
+        let otp = "";
+
+        document.querySelectorAll(".otp-input")
+            .forEach(input => {
+                otp += input.value;
+            });
+
+
+        document.getElementById("otpCode").value = otp;
+
+    });
+</script>
+</body></html>

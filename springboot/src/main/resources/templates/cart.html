@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html class="light"
+      lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <div th:replace="~{fragments/head :: head}"></div>
+
+</head>
+
+<body class="bg-surface text-on-surface font-body-lg min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="flex">
+
+        <!-- Side Navigation Bar -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <main class="flex-grow max-w-[1280px] mx-auto w-full px-container-padding-mobile md:px-container-padding-desktop py-stack-lg">
+
+            <!-- Page Title -->
+            <div class="mb-stack-lg">
+
+                <h1 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">
+                    Review Your Basket
+                </h1>
+
+                <p class="text-on-surface-variant font-body-sm">
+                    Finalize your selection from local Taunggyi vendors before checkout.
+                </p>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+
+
+                <!-- =====================================================
+                     LEFT COLUMN
+                     ===================================================== -->
+
+                <div class="lg:col-span-8 space-y-stack-lg">
+
+
+                    <!-- =================================================
+                         CART ITEMS
+                         ================================================= -->
+
+                    <section
+                        class="bg-white card-border rounded-xl p-stack-md animate-fade-in"
+                        style="animation-delay: 0.1s;">
+
+                        <div class="flex items-center justify-between mb-stack-md px-base">
+
+                            <h2 class="font-title-md text-title-md text-on-surface">
+
+                                Items
+
+                                (
+                                <span th:text="${cart.cartItems.size()}">
+                                    0
+                                </span>
+                                )
+
+                            </h2>
+
+                        </div>
+
+
+                        <div class="space-y-stack-md">
+
+
+                            <!-- EMPTY CART -->
+
+                            <div
+                                th:if="${cart == null || cart.cartItems.isEmpty()}"
+                                class="text-center py-10">
+
+                                <p class="text-on-surface-variant">
+                                    Your basket is empty
+                                </p>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 CART ITEMS
+                                 ================================================= -->
+
+                            <div th:if="${cart != null}">
+
+                                <div
+                                    th:each="item : ${cart.cartItems}"
+                                    data-cart-item
+                                    th:attr="data-preorder=${item.product.status == 'PRE_ORDER'}"
+                                    class="flex gap-stack-md p-stack-md border-b border-outline-variant last:border-0 items-center">
+
+
+                                    <!-- PRODUCT IMAGE -->
+
+                                    <div
+                                        class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 card-border">
+
+                                        <img
+                                            th:if="${item.product.images.size() > 0}"
+                                            th:src="${item.product.images[0].imageUrl}"
+                                            class="w-full h-full object-cover"
+                                            alt="Product Image">
+
+                                        <div
+                                            th:if="${item.product.images.size() == 0}"
+                                            class="w-full h-full flex items-center justify-center bg-gray-100">
+
+                                            <span class="material-symbols-outlined">
+                                                image
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- PRODUCT INFORMATION -->
+
+                                    <div class="flex-grow">
+
+
+                                        <!-- CATEGORY -->
+
+                                        <span
+                                            class="font-label-caps text-label-caps text-secondary uppercase tracking-wider"
+                                            th:text="${item.product.category.categoryName}">
+
+                                            Category
+
+                                        </span>
+
+
+                                        <!-- PRODUCT NAME -->
+
+                                        <h3
+                                            class="font-title-md text-on-surface leading-tight"
+                                            th:text="${item.product.productName}">
+
+                                            Product Name
+
+                                        </h3>
+
+
+                                        <!-- =================================================
+                                             PREORDER
+                                             ================================================= -->
+
+                                        <span
+                                            th:if="${item.product.status == 'PRE_ORDER'}"
+                                            class="inline-flex items-center gap-1 mt-1 px-2 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+
+                                            <span class="material-symbols-outlined text-sm">
+                                                schedule
+                                            </span>
+
+                                            PREORDER
+
+                                        </span>
+
+
+                                        <!-- =================================================
+                                             DISCOUNT
+                                             ================================================= -->
+
+                                        <span
+                                            th:if="${item.product.status == 'DISCOUNT'}"
+                                            class="inline-flex items-center gap-1 mt-1 px-2 py-1 rounded-full bg-green-100 text-green-800 text-xs font-bold">
+
+                                            DISCOUNT
+
+                                        </span>
+
+
+                                        <!-- =================================================
+                                             IN STOCK
+                                             ================================================= -->
+
+                                        <span
+                                            th:if="${item.product.status == 'IN_STOCK'}"
+                                            class="inline-flex items-center gap-1 mt-1 px-2 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
+
+                                            IN STOCK
+
+                                        </span>
+
+
+                                        <!-- SELLER -->
+
+                                        <p class="text-on-surface-variant text-body-sm">
+
+                                            Vendor:
+
+                                            <span th:text="${item.product.user.fullName}">
+                                                Seller Name
+                                            </span>
+
+                                        </p>
+
+
+                                        <!-- PRICE + QUANTITY -->
+
+                                        <div class="mt-base flex items-center justify-between">
+
+
+                                            <!-- ITEM TOTAL -->
+
+                                            <span
+                                                class="font-bold text-primary item-total"
+                                                th:data-id="${item.cartItemId}"
+                                                th:text="${item.totalPrice + ' MMK'}">
+
+                                                0 MMK
+
+                                            </span>
+
+
+                                            <div class="flex items-center gap-3">
+
+
+                                                <!-- QUANTITY -->
+
+                                                <div
+                                                    class="flex items-center bg-surface-container rounded-full px-base py-stack-sm">
+
+
+                                                    <!-- MINUS -->
+
+                                                    <button
+                                                        type="button"
+                                                        class="quantity-minus"
+                                                        th:data-id="${item.cartItemId}">
+
+                                                        <span class="material-symbols-outlined">
+                                                            remove
+                                                        </span>
+
+                                                    </button>
+
+
+                                                    <!-- QUANTITY -->
+
+                                                    <span
+                                                        class="quantity-value px-4 font-bold"
+                                                        th:data-id="${item.cartItemId}"
+                                                        th:text="${item.quantity}">
+
+                                                        1
+
+                                                    </span>
+
+
+                                                    <!-- PLUS -->
+
+                                                    <button
+                                                        type="button"
+                                                        class="quantity-plus"
+                                                        th:data-id="${item.cartItemId}">
+
+                                                        <span class="material-symbols-outlined">
+                                                            add
+                                                        </span>
+
+                                                    </button>
+
+                                                </div>
+
+
+                                                <!-- DELETE -->
+
+                                                <form
+                                                    th:action="@{/cart/remove}"
+                                                    method="post">
+
+                                                    <input
+                                                        type="hidden"
+                                                        name="cartItemId"
+                                                        th:value="${item.cartItemId}">
+
+                                                    <input
+                                                        type="hidden"
+                                                        th:name="${_csrf.parameterName}"
+                                                        th:value="${_csrf.token}">
+
+                                                    <button
+                                                        type="submit"
+                                                        class="w-10 h-10 rounded-full flex items-center justify-center text-red-500 hover:bg-red-50 transition-colors"
+                                                        title="Remove item">
+
+                                                        <span class="material-symbols-outlined">
+                                                            delete
+                                                        </span>
+
+                                                    </button>
+
+                                                </form>
+
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         FULFILLMENT
+                         ================================================= -->
+
+                    <section
+                        class="bg-white card-border rounded-xl p-stack-md animate-fade-in"
+                        style="animation-delay: 0.2s;">
+
+                        <h2 class="font-title-md text-title-md text-on-surface mb-stack-md px-base">
+                            Fulfillment Method
+                        </h2>
+
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md px-base">
+
+
+                            <label
+                                class="relative flex flex-col p-stack-md border-2 border-primary bg-primary-fixed/10 rounded-xl cursor-pointer transition-all">
+
+                                <input
+                                    checked
+                                    class="absolute top-4 right-4 text-primary focus:ring-primary"
+                                    name="fulfillment"
+                                    type="radio">
+
+                                <span class="material-symbols-outlined text-primary mb-base">
+                                    home
+                                </span>
+
+                                <span class="font-bold text-on-surface">
+                                    Home Delivery
+                                </span>
+
+                                <span class="text-body-sm text-on-surface-variant">
+                                    Arrives within 2-4 hours
+                                </span>
+
+                            </label>
+
+
+                            <label
+                                class="relative flex flex-col p-stack-md border border-outline-variant rounded-xl cursor-pointer hover:border-primary transition-all">
+
+                                <input
+                                    class="absolute top-4 right-4 text-primary focus:ring-primary"
+                                    name="fulfillment"
+                                    type="radio">
+
+                                <span class="material-symbols-outlined text-on-surface-variant mb-base">
+                                    garage
+                                </span>
+
+                                <span class="font-bold text-on-surface">
+                                    Car Gate Pickup
+                                </span>
+
+                                <span class="text-body-sm text-on-surface-variant">
+                                    Station A-4, Myoma Market
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =====================================================
+                     RIGHT COLUMN
+                     ===================================================== -->
+
+                <div class="lg:col-span-4 space-y-stack-lg">
+
+
+                    <form
+                        action="/orders/create"
+                        method="post"
+                        class="space-y-stack-lg"
+                        id="orderForm">
+
+
+                        <!-- CSRF -->
+
+                        <input
+                            type="hidden"
+                            th:name="${_csrf.parameterName}"
+                            th:value="${_csrf.token}">
+
+
+                        <!-- FULFILLMENT -->
+
+                        <input
+                            type="hidden"
+                            name="fulfillmentMethod"
+                            value="HOME_DELIVERY">
+
+
+                        <!-- =================================================
+                             PREORDER REMINDER
+                             ================================================= -->
+
+                        <div
+                            th:if="${cart.cartItems.?[product.status == 'PRE_ORDER'].size() > 0}"
+                            class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-stack-md flex items-start gap-3">
+
+                            <span class="material-symbols-outlined text-amber-600">
+                                schedule
+                            </span>
+
+                            <div>
+
+                                <p class="font-bold">
+                                    Preorder item in your cart
+                                </p>
+
+                                <p class="text-sm mt-1">
+
+                                    Preorder products will be delivered
+                                    after they become available.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             MIXED ORDER ERROR
+                             ================================================= -->
+
+                        <div
+                            id="mixedOrderError"
+                            class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-4">
+
+                            <div class="flex items-start gap-3">
+
+                                <span class="material-symbols-outlined">
+                                    error
+                                </span>
+
+                                <div>
+
+                                    <p class="font-bold">
+                                        Unable to place this order
+                                    </p>
+
+                                    <p class="text-sm mt-1">
+
+                                        Your cart contains both preorder and
+                                        in-stock items. Please place separate
+                                        orders for them.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             CUSTOMER INFORMATION
+                             ================================================= -->
+
+                        <section
+                            class="bg-white card-border rounded-xl p-stack-md animate-fade-in"
+                            style="animation-delay: 0.4s;">
+
+
+                            <h2 class="font-title-md text-title-md text-on-surface mb-stack-md">
+                                Contact Information
+                            </h2>
+
+
+                            <div class="space-y-stack-md">
+
+
+                                <!-- EMAIL -->
+
+                                <div>
+
+                                    <label
+                                        class="font-label-caps text-label-caps text-on-surface-variant block mb-1">
+
+                                        EMAIL ADDRESS
+
+                                    </label>
+
+
+                                    <input
+                                        class="w-full bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-stack-md transition-all"
+                                        type="email"
+                                        name="email"
+                                        placeholder="customer@example.com"
+                                        required>
+
+                                </div>
+
+
+                                <!-- PHONE -->
+
+                                <div>
+
+                                    <label
+                                        class="font-label-caps text-label-caps text-on-surface-variant block mb-1">
+
+                                        PHONE NUMBER
+
+                                    </label>
+
+
+                                    <div class="flex gap-2">
+
+                                        <span
+                                            class="bg-surface-container-high px-3 py-2 rounded-lg flex items-center text-on-surface font-bold text-body-sm">
+
+                                            +95
+
+                                        </span>
+
+
+                                        <input
+                                            class="flex-grow bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-stack-md transition-all"
+                                            type="tel"
+                                            name="phone"
+                                            placeholder="9 123 456 789"
+                                            required>
+
+                                    </div>
+
+
+                                    <p
+                                        id="phoneError"
+                                        class="hidden mt-1 text-sm text-red-600">
+                                    </p>
+
+                                </div>
+
+
+                                <!-- ADDRESS -->
+
+                                <div>
+
+                                    <label
+                                        class="font-label-caps text-label-caps text-on-surface-variant block mb-1">
+
+                                        DELIVERY ADDRESS
+
+                                    </label>
+
+
+                                    <textarea
+                                        class="w-full bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-stack-md transition-all"
+                                        rows="3"
+                                        name="address"
+                                        placeholder="Apartment, Street, Landmark..."
+                                        required></textarea>
+
+
+                                    <p
+                                        id="addressError"
+                                        class="hidden mt-1 text-sm text-red-600">
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =================================================
+                             ORDER SUMMARY
+                             ================================================= -->
+
+                        <section
+                            class="bg-primary-container text-on-primary-container rounded-xl p-stack-lg shadow-xl shadow-primary/10 animate-fade-in"
+                            style="animation-delay: 0.5s;">
+
+
+                            <h2 class="font-title-md text-title-md mb-stack-md">
+                                Summary
+                            </h2>
+
+
+                            <div
+                                class="space-y-stack-md border-b border-white/20 pb-stack-md mb-stack-md">
+
+
+                                <!-- SUBTOTAL -->
+
+                                <div class="flex justify-between font-body-sm opacity-90">
+
+                                    <span>
+
+                                        Subtotal
+                                        (
+                                        <span th:text="${cart.cartItems.size()}">
+                                            0
+                                        </span>
+                                        items
+                                        )
+
+                                    </span>
+
+
+                                    <span
+                                        id="subtotal"
+                                        th:text="${subtotal + ' MMK'}">
+
+                                        0 MMK
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- DELIVERY -->
+
+                                <div class="flex justify-between font-body-sm opacity-90">
+
+                                    <span>
+                                        Delivery Fee
+                                    </span>
+
+
+                                    <span id="deliveryFee">
+
+                                        <span th:text="${deliveryFee}">
+                                            0
+                                        </span>
+
+                                        MMK
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- TAX -->
+
+                                <div class="flex justify-between font-body-sm opacity-90">
+
+                                    <span>
+                                        Packaging Tax
+                                    </span>
+
+
+                                    <span id="packagingTax">
+
+                                        <span th:text="${packagingTax}">
+                                            0
+                                        </span>
+
+                                        MMK
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TOTAL -->
+
+                            <div class="flex justify-between items-end mb-stack-lg">
+
+                                <div>
+
+                                    <p class="font-label-caps text-label-caps opacity-70">
+                                        TOTAL AMOUNT
+                                    </p>
+
+
+                                    <p
+                                        id="total"
+                                        class="text-[28px] font-black tracking-tight"
+                                        th:text="${total + ' MMK'}">
+
+                                        0 MMK
+
+                                    </p>
+
+                                </div>
+
+
+                                <span class="material-symbols-outlined text-[32px] opacity-40">
+                                    receipt
+                                </span>
+
+                            </div>
+
+
+                            <!-- GENERAL ERROR -->
+
+                            <p
+                                id="cartError"
+                                class="hidden mb-3 text-sm text-red-600 font-medium">
+                            </p>
+
+
+                            <!-- CONFIRM BUTTON -->
+
+                            <button
+							    type="submit"
+							    id="confirmBtn"
+							    class="w-full bg-white text-primary py-4 rounded-xl font-black text-title-md flex items-center justify-center gap-2 hover:bg-surface-container transition-colors transform active:scale-[0.98]">
+							
+							    Confirm Order
+							
+							    <span class="material-symbols-outlined">
+							        chevron_right
+							    </span>
+							
+							</button>
+
+
+                            <p
+                                class="text-center mt-stack-md text-[11px] opacity-70 uppercase tracking-widest font-label-caps">
+
+                                Securely processed by MegaMart
+
+                            </p>
+
+                        </section>
+
+                    </form>
+
+
+                    <!-- =================================================
+                         PREORDER MODAL
+                         ================================================= -->
+
+                    <div
+                        id="preorderModal"
+                        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 p-4">
+
+
+                        <div
+                            class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl">
+
+
+                            <div class="flex items-start gap-3">
+
+
+                                <div
+                                    class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+
+                                    <span class="material-symbols-outlined text-amber-600">
+                                        schedule
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <h3 class="text-xl font-black text-on-surface">
+                                        Preorder item detected
+                                    </h3>
+
+
+                                    <p class="text-sm text-on-surface-variant mt-2">
+
+                                        Your cart contains preorder products.
+                                        These products will remain pending
+                                        until they become available.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="flex gap-3 mt-6">
+
+
+                                <button
+                                    type="button"
+                                    id="cancelPreorderBtn"
+                                    class="flex-1 py-3 rounded-xl bg-surface-container text-on-surface font-bold">
+
+                                    Go Back
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    id="continuePreorderBtn"
+                                    class="flex-1 py-3 rounded-xl bg-primary text-white font-bold">
+
+                                    Continue Order
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRUST BADGE -->
+
+                    <div
+                        class="flex items-center gap-stack-md bg-surface-container p-stack-md rounded-xl">
+
+                        <span class="material-symbols-outlined text-primary">
+                            verified_user
+                        </span>
+
+
+                        <div>
+
+                            <p class="font-bold text-body-sm text-on-surface">
+                                Quality Guarantee
+                            </p>
+
+
+                            <p class="text-[12px] text-on-surface-variant">
+
+                                Refund available for items not meeting
+                                freshness standards.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =========================================================
+       ELEMENTS
+       ========================================================= */
+
+    const confirmBtn =
+        document.getElementById("confirmBtn");
+
+    const preorderModal =
+        document.getElementById("preorderModal");
+
+    const cancelPreorderBtn =
+        document.getElementById("cancelPreorderBtn");
+
+    const continuePreorderBtn =
+        document.getElementById("continuePreorderBtn");
+
+    const orderForm =
+        document.getElementById("orderForm");
+
+
+    /* =========================================================
+       FULFILLMENT RADIO BUTTONS
+       ========================================================= */
+
+    const radios =
+        document.querySelectorAll(
+            'input[name="fulfillment"]'
+        );
+
+    radios.forEach(function (radio) {
+
+        radio.addEventListener("change", function () {
+
+            radios.forEach(function (r) {
+
+                const parent =
+                    r.closest("label");
+
+                if (!parent) {
+                    return;
+                }
+
+                parent.classList.remove(
+                    "border-primary",
+                    "bg-primary-fixed/10"
+                );
+
+                parent.classList.add(
+                    "border-outline-variant"
+                );
+
+                const icon =
+                    parent.querySelector(
+                        "span.material-symbols-outlined"
+                    );
+
+                if (icon) {
+
+                    icon.classList.remove(
+                        "text-primary"
+                    );
+
+                    icon.classList.add(
+                        "text-on-surface-variant"
+                    );
+                }
+
+            });
+
+
+            if (this.checked) {
+
+                const parent =
+                    this.closest("label");
+
+                if (!parent) {
+                    return;
+                }
+
+                parent.classList.add(
+                    "border-primary",
+                    "bg-primary-fixed/10"
+                );
+
+                parent.classList.remove(
+                    "border-outline-variant"
+                );
+
+                const icon =
+                    parent.querySelector(
+                        "span.material-symbols-outlined"
+                    );
+
+                if (icon) {
+
+                    icon.classList.remove(
+                        "text-on-surface-variant"
+                    );
+
+                    icon.classList.add(
+                        "text-primary"
+                    );
+                }
+
+            }
+
+        });
+
+    });
+
+
+    /* =========================================================
+       UPDATE QUANTITY
+       ========================================================= */
+
+    window.updateQuantity = function (button, change) {
+
+        const cartItemId =
+            button.getAttribute("data-id");
+
+
+        if (!cartItemId) {
+
+            console.error(
+                "Cart item ID not found."
+            );
+
+            return;
+        }
+
+
+        /* =====================================================
+           GET CSRF TOKEN
+           ===================================================== */
+
+        const csrfTokenElement =
+            document.querySelector(
+                'meta[name="_csrf"]'
+            );
+
+        const csrfHeaderElement =
+            document.querySelector(
+                'meta[name="_csrf_header"]'
+            );
+
+
+        if (!csrfTokenElement) {
+
+            console.error(
+                "CSRF token not found."
+            );
+
+            return;
+        }
+
+
+        const csrfToken =
+            csrfTokenElement.getAttribute("content");
+
+
+        const csrfHeader =
+            csrfHeaderElement
+                ? csrfHeaderElement.getAttribute("content")
+                : "X-CSRF-TOKEN";
+
+
+        /* =====================================================
+           PREVENT DOUBLE CLICK
+           ===================================================== */
+
+        button.disabled = true;
+
+
+        /* =====================================================
+           SEND UPDATE REQUEST
+           ===================================================== */
+
+        fetch("/cart/update", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type":
+                    "application/json",
+
+                [csrfHeader]:
+                    csrfToken
+
+            },
+
+            credentials: "same-origin",
+
+            body: JSON.stringify({
+
+                cartItemId:
+                    Number(cartItemId),
+
+                change:
+                    Number(change)
+
+            })
+
+        })
+
+
+        /* =====================================================
+           CHECK RESPONSE
+           ===================================================== */
+
+        .then(function (response) {
+
+            if (!response.ok) {
+
+                return response.text()
+                    .then(function (text) {
+
+                        console.error(
+                            "Server error:",
+                            response.status,
+                            text
+                        );
+
+                        throw new Error(
+                            "Failed to update quantity."
+                        );
+
+                    });
+
+            }
+
+            return response.json();
+
+        })
+
+
+        /* =====================================================
+           UPDATE CART UI
+           ===================================================== */
+
+        .then(function (data) {
+
+            console.log(
+                "Quantity update successful:",
+                data
+            );
+
+
+            /* =================================================
+               UPDATE QUANTITY NUMBER
+               ================================================= */
+
+            const quantityElement =
+                document.querySelector(
+                    '.quantity-value[data-id="' +
+                    cartItemId +
+                    '"]'
+                );
+
+
+            if (quantityElement) {
+
+                quantityElement.textContent =
+                    data.quantity;
+
+            }
+
+
+            /* =================================================
+               UPDATE ITEM TOTAL
+               ================================================= */
+
+            const itemTotalElement =
+                document.querySelector(
+                    '.item-total[data-id="' +
+                    cartItemId +
+                    '"]'
+                );
+
+
+            if (itemTotalElement) {
+
+                itemTotalElement.textContent =
+                    Number(
+                        data.itemTotal
+                    ).toLocaleString() +
+                    " MMK";
+
+            }
+
+
+            /* =================================================
+               UPDATE SUBTOTAL
+               ================================================= */
+
+            const subtotalElement =
+                document.getElementById(
+                    "subtotal"
+                );
+
+
+            if (subtotalElement) {
+
+                subtotalElement.textContent =
+                    Number(
+                        data.subtotal
+                    ).toLocaleString() +
+                    " MMK";
+
+            }
+
+
+            /* =================================================
+               UPDATE TOTAL
+               ================================================= */
+
+            const totalElement =
+                document.getElementById(
+                    "total"
+                );
+
+
+            if (totalElement) {
+
+                totalElement.textContent =
+                    Number(
+                        data.total
+                    ).toLocaleString() +
+                    " MMK";
+
+            }
+
+
+            /* =================================================
+               UPDATE NAVBAR CART COUNT
+               ================================================= */
+
+            const cartCountElement =
+                document.getElementById(
+                    "cart-count"
+                );
+
+
+            if (cartCountElement) {
+
+                cartCountElement.textContent =
+                    data.cartCount;
+
+            }
+
+
+            /* =================================================
+               UPDATE MINUS BUTTON
+               ================================================= */
+
+            const minusButton =
+                document.querySelector(
+                    '.quantity-minus[data-id="' +
+                    cartItemId +
+                    '"]'
+                );
+
+
+            if (minusButton) {
+
+                if (
+                    Number(data.quantity) <= 1
+                ) {
+
+                    minusButton.disabled = true;
+
+                    minusButton.classList.add(
+                        "opacity-50",
+                        "cursor-not-allowed"
+                    );
+
+                }
+                else {
+
+                    minusButton.disabled = false;
+
+                    minusButton.classList.remove(
+                        "opacity-50",
+                        "cursor-not-allowed"
+                    );
+
+                }
+
+            }
+
+        })
+
+
+        /* =====================================================
+           ERROR
+           ===================================================== */
+
+        .catch(function (error) {
+
+            console.error(
+                "Quantity update error:",
+                error
+            );
+
+        })
+
+
+        /* =====================================================
+           ENABLE BUTTON AGAIN
+           ===================================================== */
+
+        .finally(function () {
+
+            button.disabled = false;
+
+        });
+
+    };
+
+
+    /* =========================================================
+       PLUS / MINUS BUTTONS
+       =========================================================
+       
+       Event delegation is used here.
+       This works even when cart elements are dynamically
+       rendered by Thymeleaf.
+       ========================================================= */
+
+    document.addEventListener(
+        "click",
+        function (event) {
+
+
+            /* =================================================
+               PLUS BUTTON
+               ================================================= */
+
+            const plusButton =
+                event.target.closest(
+                    ".quantity-plus"
+                );
+
+
+            if (plusButton) {
+
+                event.preventDefault();
+
+                if (plusButton.disabled) {
+                    return;
+                }
+
+                updateQuantity(
+                    plusButton,
+                    1
+                );
+
+                return;
+            }
+
+
+            /* =================================================
+               MINUS BUTTON
+               ================================================= */
+
+            const minusButton =
+                event.target.closest(
+                    ".quantity-minus"
+                );
+
+
+            if (minusButton) {
+
+                event.preventDefault();
+
+                if (minusButton.disabled) {
+                    return;
+                }
+
+                updateQuantity(
+                    minusButton,
+                    -1
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       INITIAL MINUS BUTTON STATE
+       ========================================================= */
+
+    document.querySelectorAll(
+        ".quantity-minus"
+    ).forEach(function (button) {
+
+        const cartItemId =
+            button.getAttribute("data-id");
+
+
+        const quantityElement =
+            document.querySelector(
+                '.quantity-value[data-id="' +
+                cartItemId +
+                '"]'
+            );
+
+
+        if (
+            quantityElement &&
+            Number(
+                quantityElement.textContent
+            ) <= 1
+        ) {
+
+            button.disabled = true;
+
+            button.classList.add(
+                "opacity-50",
+                "cursor-not-allowed"
+            );
+
+        }
+
+    });
+
+
+    /* =========================================================
+       CART STATUS CHECK
+       ========================================================= */
+
+    function getCartStatus() {
+
+        const cartItems =
+            document.querySelectorAll(
+                "[data-cart-item]"
+            );
+
+
+        let hasPreorder = false;
+
+        let hasNormal = false;
+
+
+        cartItems.forEach(function (item) {
+
+            const isPreorder =
+                item.getAttribute(
+                    "data-preorder"
+                ) === "true";
+
+
+            if (isPreorder) {
+
+                hasPreorder = true;
+
+            }
+            else {
+
+                /*
+                 * Non-preorder products include:
+                 *
+                 * IN_STOCK
+                 * DISCOUNT
+                 */
+
+                hasNormal = true;
+
+            }
+
+        });
+
+
+        return {
+
+            hasPreorder:
+                hasPreorder,
+
+            hasNormal:
+                hasNormal
+
+        };
+
+    }
+
+
+    /* =========================================================
+       MIXED ORDER CHECK
+       ========================================================= */
+
+    function isMixedOrder() {
+
+        const status =
+            getCartStatus();
+
+
+        return (
+
+            status.hasPreorder &&
+            status.hasNormal
+
+        );
+
+    }
+
+
+    /* =========================================================
+       SHOW MIXED ORDER ERROR
+       ========================================================= */
+
+    function showMixedOrderError() {
+
+        const errorBox =
+            document.getElementById(
+                "mixedOrderError"
+            );
+
+
+        if (!errorBox) {
+            return;
+        }
+
+
+        errorBox.classList.remove(
+            "hidden"
+        );
+
+
+        errorBox.scrollIntoView({
+
+            behavior:
+                "smooth",
+
+            block:
+                "center"
+
+        });
+
+    }
+
+
+    /* =========================================================
+       HIDE MIXED ORDER ERROR
+       ========================================================= */
+
+    function hideMixedOrderError() {
+
+        const errorBox =
+            document.getElementById(
+                "mixedOrderError"
+            );
+
+
+        if (!errorBox) {
+            return;
+        }
+
+
+        errorBox.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    /* =========================================================
+       GENERAL CART ERROR
+       ========================================================= */
+
+    function showCartError(message) {
+
+        const cartError =
+            document.getElementById(
+                "cartError"
+            );
+
+
+        if (!cartError) {
+            return;
+        }
+
+
+        cartError.textContent =
+            "⚠ " + message;
+
+
+        cartError.classList.remove(
+            "hidden"
+        );
+
+
+        cartError.scrollIntoView({
+
+            behavior:
+                "smooth",
+
+            block:
+                "center"
+
+        });
+
+    }
+
+
+    /* =========================================================
+       VALIDATE ORDER FORM
+       ========================================================= */
+
+    function validateOrderForm() {
+
+        const phone =
+            document.querySelector(
+                'input[name="phone"]'
+            );
+
+
+        const address =
+            document.querySelector(
+                'textarea[name="address"]'
+            );
+
+
+        const fulfillmentMethod =
+            document.querySelector(
+                'input[name="fulfillmentMethod"]'
+            );
+
+
+        const phoneError =
+            document.getElementById(
+                "phoneError"
+            );
+
+
+        const addressError =
+            document.getElementById(
+                "addressError"
+            );
+
+
+        const cartItems =
+            document.querySelectorAll(
+                "[data-cart-item]"
+            );
+
+
+        /* =====================================================
+           CLEAR ERRORS
+           ===================================================== */
+
+        hideMixedOrderError();
+
+
+        const cartError =
+            document.getElementById(
+                "cartError"
+            );
+
+
+        if (cartError) {
+
+            cartError.textContent =
+                "";
+
+            cartError.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        if (phoneError) {
+
+            phoneError.textContent =
+                "";
+
+            phoneError.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        if (addressError) {
+
+            addressError.textContent =
+                "";
+
+            addressError.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        /* =====================================================
+           EMPTY CART
+           ===================================================== */
+
+        if (cartItems.length === 0) {
+
+            showCartError(
+                "Please choose at least one item before confirming your order."
+            );
+
+            return false;
+
+        }
+
+
+        /* =====================================================
+           MIXED PREORDER + NORMAL
+           ===================================================== */
+
+        if (isMixedOrder()) {
+
+            showMixedOrderError();
+
+            return false;
+
+        }
+
+
+        /* =====================================================
+           PHONE
+           ===================================================== */
+
+        if (
+            !phone ||
+            phone.value.trim() === ""
+        ) {
+
+            if (phoneError) {
+
+                phoneError.textContent =
+                    "⚠ Please enter your phone number.";
+
+                phoneError.classList.remove(
+                    "hidden"
+                );
+
+            }
+
+
+            if (phone) {
+
+                phone.focus();
+
+            }
+
+
+            return false;
+
+        }
+
+
+        /* =====================================================
+           ADDRESS
+           ===================================================== */
+
+        if (
+
+            fulfillmentMethod &&
+
+            fulfillmentMethod.value ===
+                "HOME_DELIVERY" &&
+
+            (
+                !address ||
+                address.value.trim() === ""
+            )
+
+        ) {
+
+            if (addressError) {
+
+                addressError.textContent =
+                    "⚠ Please enter your delivery address.";
+
+                addressError.classList.remove(
+                    "hidden"
+                );
+
+            }
+
+
+            if (address) {
+
+                address.focus();
+
+            }
+
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+
+    /* =========================================================
+       CHECK PREORDER
+       ========================================================= */
+
+    function hasPreorderItems() {
+
+        return (
+
+            document.querySelectorAll(
+                '[data-preorder="true"]'
+            ).length > 0
+
+        );
+
+    }
+
+
+    /* =========================================================
+       CONFIRM ORDER
+       ========================================================= */
+
+    if (orderForm) {
+
+        orderForm.addEventListener(
+            "submit",
+            function (event) {
+
+
+                /* =============================================
+                   VALIDATE
+                   ============================================= */
+
+                if (!validateOrderForm()) {
+
+                    event.preventDefault();
+
+                    return;
+
+                }
+
+
+                /* =============================================
+                   PREORDER
+                   ============================================= */
+
+                if (hasPreorderItems()) {
+
+                    event.preventDefault();
+
+
+                    if (preorderModal) {
+
+                        preorderModal.classList.remove(
+                            "hidden"
+                        );
+
+                        preorderModal.classList.add(
+                            "flex"
+                        );
+
+                    }
+
+
+                    return;
+
+                }
+
+
+                /*
+                 * Normal order:
+                 * allow browser to submit normally.
+                 */
+
+            }
+        );
+
+    }
+
+
+    /* =========================================================
+       PREORDER MODAL - GO BACK
+       ========================================================= */
+
+    if (cancelPreorderBtn) {
+
+        cancelPreorderBtn.addEventListener(
+            "click",
+            function () {
+
+                if (preorderModal) {
+
+                    preorderModal.classList.add(
+                        "hidden"
+                    );
+
+                    preorderModal.classList.remove(
+                        "flex"
+                    );
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =========================================================
+       PREORDER MODAL - CONTINUE
+       ========================================================= */
+
+    if (continuePreorderBtn) {
+
+        continuePreorderBtn.addEventListener(
+            "click",
+            function () {
+
+
+                /* =============================================
+                   CHECK MIXED ORDER AGAIN
+                   ============================================= */
+
+                if (isMixedOrder()) {
+
+                    if (preorderModal) {
+
+                        preorderModal.classList.add(
+                            "hidden"
+                        );
+
+                        preorderModal.classList.remove(
+                            "flex"
+                        );
+
+                    }
+
+
+                    showMixedOrderError();
+
+                    return;
+
+                }
+
+
+                /* =============================================
+                   CLOSE MODAL
+                   ============================================= */
+
+                if (preorderModal) {
+
+                    preorderModal.classList.add(
+                        "hidden"
+                    );
+
+                    preorderModal.classList.remove(
+                        "flex"
+                    );
+
+                }
+
+
+                /* =============================================
+                   SUBMIT ORDER
+                   ============================================= */
+
+                if (orderForm) {
+
+                    orderForm.requestSubmit();
+
+                }
+
+            }
+        );
+
+    }
+
+});
+</script>
+
+</body>
+</html>

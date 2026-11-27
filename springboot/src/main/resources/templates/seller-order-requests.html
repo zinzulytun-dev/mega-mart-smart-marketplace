@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- ===================================================== -->
+
+<!-- HEAD FRAGMENT -->
+
+<!-- ===================================================== -->
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body class="bg-gray-50 min-h-screen">
+
+<!-- ===================================================== -->
+
+<!-- NAVBAR -->
+
+<!-- ===================================================== -->
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="flex">
+
+```
+<!-- ================================================= -->
+<!-- SIDEBAR -->
+<!-- ================================================= -->
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+
+<!-- ================================================= -->
+<!-- MAIN CONTENT -->
+<!-- ================================================= -->
+
+<main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- ================================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ================================================= -->
+
+        <div class="flex flex-col
+                    sm:flex-row
+                    sm:items-center
+                    sm:justify-between
+                    gap-4
+                    mb-8">
+
+
+            <div>
+
+                <div class="flex items-center
+                            gap-2
+                            text-sm
+                            text-gray-500
+                            mb-2">
+
+                    <a href="/notifications"
+                       class="hover:text-pink-600 transition">
+
+                        Notifications
+
+                    </a>
+
+                    <span class="material-symbols-outlined text-sm">
+                        chevron_right
+                    </span>
+
+                    <span>
+                        Order Requests
+                    </span>
+
+                </div>
+
+
+                <h1 class="text-3xl
+                           sm:text-4xl
+                           font-black
+                           text-gray-800">
+
+                    Order Requests
+
+                </h1>
+
+
+                <p class="text-gray-500 mt-1">
+
+                    Orders waiting for your confirmation
+
+                </p>
+
+            </div>
+
+
+            <!-- NOTIFICATIONS BUTTON -->
+
+            <a href="/notifications"
+               class="inline-flex
+                      items-center
+                      justify-center
+                      gap-2
+                      bg-white
+                      border
+                      border-gray-200
+                      px-5
+                      py-3
+                      rounded-xl
+                      font-bold
+                      text-gray-700
+                      hover:bg-gray-50
+                      hover:text-pink-600
+                      transition">
+
+
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
+
+
+                Notifications
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- NO ORDERS -->
+        <!-- ================================================= -->
+
+        <div th:if="${orders == null || orders.isEmpty()}"
+             class="bg-white
+                    rounded-3xl
+                    shadow-lg
+                    p-12
+                    text-center">
+
+
+            <div class="w-20 h-20
+                        rounded-full
+                        bg-gray-100
+                        mx-auto
+                        flex items-center
+                        justify-center">
+
+                <span class="material-symbols-outlined
+                             text-5xl
+                             text-gray-400">
+
+                    inventory_2
+
+                </span>
+
+            </div>
+
+
+            <h2 class="text-xl
+                       font-black
+                       text-gray-800
+                       mt-5">
+
+                No order requests
+
+            </h2>
+
+
+            <p class="text-gray-500 mt-2">
+
+                New buyer orders will appear here.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- ORDER TABLE -->
+        <!-- ================================================= -->
+
+        <div th:if="${orders != null && !orders.isEmpty()}"
+             class="bg-white
+                    rounded-3xl
+                    shadow-lg
+                    overflow-hidden">
+
+
+            <!-- TABLE HEADER -->
+
+            <div class="p-6
+                        border-b
+                        border-gray-200
+                        flex items-center
+                        gap-3">
+
+
+                <div class="w-11 h-11
+                            rounded-xl
+                            bg-pink-100
+                            flex items-center
+                            justify-center">
+
+                    <span class="material-symbols-outlined
+                                 text-pink-600">
+
+                        shopping_bag
+
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <h2 class="text-xl
+                               font-black
+                               text-gray-800">
+
+                        Incoming Orders
+
+                    </h2>
+
+
+                    <p class="text-sm
+                              text-gray-500">
+
+                        Review and manage buyer orders.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- DESKTOP TABLE -->
+            <!-- ================================================= -->
+
+            <div class="overflow-x-auto">
+
+
+                <table class="w-full text-left">
+
+
+                    <!-- TABLE HEADER -->
+
+                    <thead class="bg-gray-50
+                                   border-b
+                                   border-gray-200">
+
+
+                    <tr>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Order
+
+                        </th>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Buyer
+
+                        </th>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Items
+
+                        </th>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Total
+
+                        </th>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Status
+
+                        </th>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Date
+
+                        </th>
+
+
+                        <th class="px-6 py-4
+                                   text-xs
+                                   uppercase
+                                   tracking-wider
+                                   font-black
+                                   text-gray-500">
+
+                            Action
+
+                        </th>
+
+
+                    </tr>
+
+                    </thead>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- TABLE BODY -->
+                    <!-- ================================================= -->
+
+                    <tbody class="divide-y
+                                 divide-gray-100">
+
+
+                    <tr th:each="order : ${orders}"
+                        class="hover:bg-gray-50
+                               transition">
+
+
+                        <!-- ORDER ID -->
+
+                        <td class="px-6 py-5">
+
+                            <span class="font-black
+                                         text-gray-800"
+                                  th:text="'#' + ${order.orderId}">
+
+                                #81
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- BUYER -->
+
+                        <td class="px-6 py-5">
+
+                            <div>
+
+
+                                <p class="font-bold
+                                          text-gray-800"
+                                   th:text="${order.customerName}">
+
+                                    Buyer Name
+
+                                </p>
+
+
+                                <p class="text-sm
+                                          text-gray-500"
+                                   th:text="${order.phone}">
+
+                                    Phone
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- ITEMS -->
+
+                        <td class="px-6 py-5">
+
+
+                            <div class="space-y-2">
+
+
+                                <div th:each="item : ${order.orderItems}"
+                                     class="flex items-center
+                                            gap-2">
+
+
+                                    <span class="material-symbols-outlined
+                                                 text-gray-400
+                                                 text-sm">
+
+                                        inventory_2
+
+                                    </span>
+
+
+                                    <div>
+
+                                        <p class="font-medium
+                                                  text-gray-800"
+                                           th:text="${item.productName}">
+
+                                            Product
+
+                                        </p>
+
+
+                                        <p class="text-xs
+                                                  text-gray-500">
+
+                                            Qty:
+
+                                            <span class="font-bold"
+                                                  th:text="${item.quantity}">
+
+                                                0
+
+                                            </span>
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- TOTAL -->
+
+                        <td class="px-6 py-5">
+
+                            <span class="font-black
+                                         text-pink-600"
+                                  th:text="${order.totalAmount + ' MMK'}">
+
+                                0 MMK
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- STATUS -->
+
+                        <td class="px-6 py-5">
+
+
+                            <!-- PENDING -->
+
+                            <span th:if="${order.status == 'PENDING'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1
+                                         px-3 py-1
+                                         rounded-full
+                                         bg-amber-100
+                                         text-amber-700
+                                         text-xs
+                                         font-black">
+
+
+                                <span class="material-symbols-outlined text-sm">
+                                    schedule
+                                </span>
+
+
+                                PENDING
+
+                            </span>
+
+
+
+                            <!-- CONFIRMED -->
+
+                            <span th:if="${order.status == 'CONFIRMED'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1
+                                         px-3 py-1
+                                         rounded-full
+                                         bg-green-100
+                                         text-green-700
+                                         text-xs
+                                         font-black">
+
+
+                                <span class="material-symbols-outlined text-sm">
+                                    check_circle
+                                </span>
+
+
+                                CONFIRMED
+
+                            </span>
+
+
+
+                            <!-- CANCELLED -->
+
+                            <span th:if="${order.status == 'CANCELLED'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1
+                                         px-3 py-1
+                                         rounded-full
+                                         bg-red-100
+                                         text-red-700
+                                         text-xs
+                                         font-black">
+
+
+                                <span class="material-symbols-outlined text-sm">
+                                    cancel
+                                </span>
+
+
+                                CANCELLED
+
+                            </span>
+
+
+
+                            <!-- OTHER -->
+
+                            <span th:if="${order.status != 'PENDING'
+                                         && order.status != 'CONFIRMED'
+                                         && order.status != 'CANCELLED'}"
+
+                                  class="inline-flex
+                                         px-3 py-1
+                                         rounded-full
+                                         bg-gray-100
+                                         text-gray-600
+                                         text-xs
+                                         font-black"
+
+                                  th:text="${order.status}">
+
+                                STATUS
+
+                            </span>
+
+
+                        </td>
+
+
+
+                        <!-- DATE -->
+
+                        <td class="px-6 py-5">
+
+                            <span class="text-sm
+                                         text-gray-500"
+                                  th:text="${#temporals.format(
+                                      order.orderDate,
+                                      'dd MMM yyyy, hh:mm a'
+                                  )}">
+
+                                Date
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- ACTION -->
+
+                        <td class="px-6 py-5">
+
+
+                            <a th:href="@{/orders/seller/{id}(id=${order.orderId})}"
+
+                               class="inline-flex
+                                      items-center
+                                      gap-2
+                                      bg-black
+                                      text-white
+                                      px-4
+                                      py-2.5
+                                      rounded-xl
+                                      font-bold
+                                      text-sm
+                                      hover:bg-gray-800
+                                      transition">
+
+
+                                <span class="material-symbols-outlined text-sm">
+
+                                    visibility
+
+                                </span>
+
+
+                                View Details
+
+                            </a>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+```
+
+</div>
+
+<!-- ===================================================== -->
+
+<!-- FOOTER -->
+
+<!-- ===================================================== -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body class="bg-background text-on-surface min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+
+    <section class="bg-white rounded-3xl border border-outline-variant
+                    shadow-sm p-8 sm:p-12">
+
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+            MegaMart Taunggyi
+        </p>
+
+        <h1 class="mt-3 text-3xl sm:text-4xl font-black text-[#123C32]">
+            Contact Us
+        </h1>
+
+        <p class="mt-4 text-on-surface-variant">
+            Have a question or need help? You can contact the MegaMart team.
+        </p>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-5">
+
+            <div class="bg-surface-container-low rounded-2xl p-6">
+                <span class="material-symbols-outlined text-primary">
+                    location_on
+                </span>
+                <h2 class="mt-3 font-bold">Location</h2>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Taunggyi, Shan State, Myanmar
+                </p>
+            </div>
+
+            <div class="bg-surface-container-low rounded-2xl p-6">
+                <span class="material-symbols-outlined text-primary">
+                    email
+                </span>
+                <h2 class="mt-3 font-bold">Email</h2>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Contact MegaMart for assistance.
+                </p>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    megamart_tgi@gmail.com
+                </p>
+            </div>
+
+            <div class="bg-surface-container-low rounded-2xl p-6">
+                <span class="material-symbols-outlined text-primary">
+                    support_agent
+                </span>
+                <h2 class="mt-3 font-bold">Customer Support</h2>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    We are here to help with your MegaMart experience.
+                </p>
+            </div>
+
+            <div class="bg-surface-container-low rounded-2xl p-6">
+                <span class="material-symbols-outlined text-primary">
+                    schedule
+                </span>
+                <h2 class="mt-3 font-bold">Support Hours</h2>
+                <p class="mt-1 text-sm text-on-surface-variant">
+                    Please contact us during normal business hours.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

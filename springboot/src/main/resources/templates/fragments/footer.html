@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<footer th:fragment="footer"
+        class="w-full py-12 px-container-padding-desktop flex flex-col md:flex-row justify-between items-center gap-base border-t border-outline-variant bg-surface-container-lowest">
+
+
+    <div class="flex flex-col items-center md:items-start gap-4">
+
+        <span class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+
+            <span class="material-symbols-outlined text-primary">
+                storefront
+            </span>
+
+            MegaMart Taunggyi
+
+        </span>
+
+
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+            © 2026 MegaMart Taunggyi. Freshly Local.
+        </p>
+
+    </div>
+
+
+
+    <div class="flex gap-8">
+
+        <a th:href="@{/about}"
+		   class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+		    About Us
+		</a>
+		
+		<a th:href="@{/seller-policy}"
+		   class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+		    Seller Policy
+		</a>
+		
+		<a th:href="@{/help}"
+		   class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+		    Help Center
+		</a>
+		
+		<a th:href="@{/contact}"
+		   class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">
+		    Contact
+		</a>
+
+    </div>
+</footer>
+
+</html>

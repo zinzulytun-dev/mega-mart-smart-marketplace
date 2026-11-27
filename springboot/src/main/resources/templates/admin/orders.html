@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MegaMart - Order Management</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
+</head>
+
+
+<body class="bg-slate-50 text-slate-900">
+
+
+<div class="min-h-screen">
+
+
+    <!-- ===================================================== -->
+    <!-- HEADER -->
+    <!-- ===================================================== -->
+
+    <header class="bg-white border-b border-slate-200">
+
+        <div class="max-w-7xl mx-auto px-6 py-5
+                    flex flex-col sm:flex-row
+                    sm:items-center
+                    sm:justify-between
+                    gap-4">
+
+            <!-- TITLE -->
+
+            <div>
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-green-100
+                                text-green-600
+                                flex items-center
+                                justify-center">
+
+                        <span class="material-symbols-outlined text-2xl">
+                            shopping_bag
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h1 class="text-2xl font-black">
+                            Order Management
+                        </h1>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Manage MegaMart orders
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD BUTTON -->
+
+            <a href="/admin/dashboard"
+               class="inline-flex
+                      items-center
+                      justify-center
+                      gap-2
+                      px-4 py-2.5
+                      rounded-xl
+                      bg-slate-100
+                      text-slate-700
+                      hover:bg-slate-200
+                      font-bold
+                      text-sm
+                      transition">
+
+                <span class="material-symbols-outlined text-lg">
+                    arrow_back
+                </span>
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+
+        <!-- ================================================= -->
+        <!-- SUMMARY + FILTER -->
+        <!-- ================================================= -->
+
+        <div class="grid grid-cols-1
+                    sm:grid-cols-3
+                    gap-4
+                    mb-7">
+
+
+            <!-- SHOWING -->
+
+            <div class="bg-white
+                        border border-slate-200
+                        rounded-2xl
+                        p-5">
+
+                <div class="flex items-center
+                            justify-between">
+
+                    <div>
+
+                        <p class="text-sm text-slate-500">
+                            Showing
+                        </p>
+
+                        <p class="text-2xl font-black mt-1"
+                           th:text="${orders.size()}">
+
+                            0
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="w-11 h-11
+                                rounded-xl
+                                bg-slate-100
+                                flex items-center
+                                justify-center">
+
+                        <span class="material-symbols-outlined
+                                     text-slate-600">
+
+                            shopping_bag
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FILTER -->
+
+            <div class="sm:col-span-2
+                        bg-white
+                        border border-slate-200
+                        rounded-2xl
+                        p-5">
+
+                <p class="text-sm
+                          text-slate-500
+                          mb-3">
+
+                    Order Filter
+
+                </p>
+
+
+                <div class="flex flex-wrap gap-2">
+
+
+                    <!-- ALL -->
+
+                    <a th:href="@{/admin/orders(status='ALL')}"
+                       class="inline-flex
+                              items-center
+                              gap-2
+                              px-4 py-2
+                              rounded-xl
+                              text-sm
+                              font-bold
+                              transition"
+                       th:classappend="${status == 'ALL'}
+                            ? ' bg-slate-900 text-white shadow-sm'
+                            : ' bg-slate-100 text-slate-600 hover:bg-slate-200'">
+
+                        <span class="material-symbols-outlined text-lg">
+                            inventory_2
+                        </span>
+
+                        All
+
+                    </a>
+
+
+
+                    <!-- PENDING -->
+
+                    <a th:href="@{/admin/orders(status='PENDING')}"
+                       class="inline-flex
+                              items-center
+                              gap-2
+                              px-4 py-2
+                              rounded-xl
+                              text-sm
+                              font-bold
+                              transition"
+                       th:classappend="${status == 'PENDING'}
+                            ? ' bg-amber-500 text-white shadow-sm'
+                            : ' bg-slate-100 text-slate-600 hover:bg-slate-200'">
+
+                        <span class="material-symbols-outlined text-lg">
+                            schedule
+                        </span>
+
+                        Pending
+
+                    </a>
+
+
+
+                    <!-- CONFIRMED -->
+
+                    <a th:href="@{/admin/orders(status='CONFIRMED')}"
+                       class="inline-flex
+                              items-center
+                              gap-2
+                              px-4 py-2
+                              rounded-xl
+                              text-sm
+                              font-bold
+                              transition"
+                       th:classappend="${status == 'CONFIRMED'}
+                            ? ' bg-green-600 text-white shadow-sm'
+                            : ' bg-slate-100 text-slate-600 hover:bg-slate-200'">
+
+                        <span class="material-symbols-outlined text-lg">
+                            check_circle
+                        </span>
+
+                        Confirmed
+
+                    </a>
+
+
+
+                    <!-- CANCELLED -->
+
+                    <a th:href="@{/admin/orders(status='CANCELLED')}"
+                       class="inline-flex
+                              items-center
+                              gap-2
+                              px-4 py-2
+                              rounded-xl
+                              text-sm
+                              font-bold
+                              transition"
+                       th:classappend="${status == 'CANCELLED'}
+                            ? ' bg-red-600 text-white shadow-sm'
+                            : ' bg-slate-100 text-slate-600 hover:bg-slate-200'">
+
+                        <span class="material-symbols-outlined text-lg">
+                            cancel
+                        </span>
+
+                        Cancelled
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- ORDER TABLE -->
+        <!-- ================================================= -->
+
+        <div class="bg-white
+                    border border-slate-200
+                    rounded-2xl
+                    overflow-hidden
+                    shadow-sm">
+
+
+            <!-- TABLE HEADER -->
+
+            <div class="px-6 py-5
+                        border-b border-slate-200
+                        flex flex-col sm:flex-row
+                        sm:items-center
+                        sm:justify-between
+                        gap-2">
+
+                <div>
+
+                    <h2 class="text-lg font-black">
+                        Orders
+                    </h2>
+
+                    <p class="text-sm text-slate-500 mt-1">
+
+                        <span th:if="${status == 'ALL'}">
+                            All orders
+                        </span>
+
+                        <span th:if="${status == 'PENDING'}">
+                            Orders waiting for seller approval
+                        </span>
+
+                        <span th:if="${status == 'CONFIRMED'}">
+                            Confirmed orders
+                        </span>
+
+                        <span th:if="${status == 'CANCELLED'}">
+                            Cancelled orders
+                        </span>
+
+                    </p>
+
+                </div>
+
+
+                <!-- FILTER LABEL -->
+
+                <span class="inline-flex
+                             items-center
+                             gap-2
+                             px-3 py-1.5
+                             rounded-full
+                             bg-slate-100
+                             text-slate-600
+                             text-xs
+                             font-bold">
+
+                    <span class="material-symbols-outlined text-sm">
+                        filter_list
+                    </span>
+
+
+                    <span th:if="${status == 'ALL'}">
+                        ALL
+                    </span>
+
+                    <span th:if="${status == 'PENDING'}">
+                        PENDING
+                    </span>
+
+                    <span th:if="${status == 'CONFIRMED'}">
+                        CONFIRMED
+                    </span>
+
+                    <span th:if="${status == 'CANCELLED'}">
+                        CANCELLED
+                    </span>
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- TABLE -->
+            <!-- ================================================= -->
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm">
+
+
+                    <!-- TABLE HEAD -->
+
+                    <thead class="bg-slate-50
+                                  border-b border-slate-200">
+
+                    <tr>
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Order
+
+                        </th>
+
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Customer
+
+                        </th>
+
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Date
+
+                        </th>
+
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Items
+
+                        </th>
+
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Total
+
+                        </th>
+
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Status
+
+                        </th>
+
+
+                        <th class="text-left
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Delivery
+
+                        </th>
+
+
+                        <th class="text-right
+                                   px-6 py-4
+                                   font-bold
+                                   text-slate-600">
+
+                            Action
+
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- TABLE BODY -->
+                    <!-- ================================================= -->
+
+                    <tbody>
+
+
+                    <!-- ORDER -->
+
+                    <tr th:each="order : ${orders}"
+                        class="border-b
+                               border-slate-100
+                               hover:bg-slate-50
+                               transition">
+
+
+                        <!-- ============================================= -->
+                        <!-- ORDER ID -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+                            <div class="flex items-center
+                                        gap-3">
+
+                                <div class="w-10 h-10
+                                            rounded-xl
+                                            bg-slate-100
+                                            flex items-center
+                                            justify-center">
+
+                                    <span class="material-symbols-outlined
+                                                 text-slate-600">
+
+                                        receipt_long
+
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <p class="font-bold
+                                              text-slate-900"
+                                       th:text="${order.orderId}">
+
+                                        105
+
+                                    </p>
+
+                                    <p class="text-xs
+                                              text-slate-400
+                                              mt-1">
+
+                                        Order ID
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- CUSTOMER -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+                            <div class="flex items-center
+                                        gap-2">
+
+                                <div class="w-8 h-8
+                                            rounded-full
+                                            bg-slate-100
+                                            flex items-center
+                                            justify-center">
+
+                                    <span class="material-symbols-outlined
+                                                 text-slate-500
+                                                 text-lg">
+
+                                        person
+
+                                    </span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <p class="font-medium"
+                                       th:text="${order.customerName}">
+
+                                        Customer
+
+                                    </p>
+
+                                    <p class="text-xs
+                                              text-slate-400"
+                                       th:text="${order.email}">
+
+                                        email@example.com
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- DATE -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+                            <span class="text-slate-500"
+                                  th:if="${order.orderDate != null}"
+                                  th:text="${#temporals.format(
+                                      order.orderDate,
+                                      'yyyy-MM-dd'
+                                  )}">
+
+                                2026-08-25
+
+                            </span>
+
+                            <span class="text-slate-400"
+                                  th:if="${order.orderDate == null}">
+
+                                -
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- ITEMS -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+                            <span class="inline-flex
+                                         items-center
+                                         gap-1.5
+                                         px-3 py-1.5
+                                         rounded-lg
+                                         bg-slate-100
+                                         text-slate-600
+                                         text-xs
+                                         font-bold">
+
+                                <span class="material-symbols-outlined text-sm">
+                                    inventory_2
+                                </span>
+
+                                <span th:text="${order.orderItems.size()}">
+                                    0
+                                </span>
+
+                                items
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- TOTAL -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+                            <span class="font-bold
+                                         text-slate-900"
+                                  th:text="${#numbers.formatDecimal(
+                                      order.totalAmount,
+                                      0,
+                                      'COMMA',
+                                      0,
+                                      'POINT'
+                                  ) + ' MMK'}">
+
+                                0 MMK
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- STATUS -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+
+                            <!-- PENDING -->
+
+                            <span th:if="${order.status == 'PENDING'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1.5
+                                         px-3 py-1.5
+                                         rounded-full
+                                         bg-amber-100
+                                         text-amber-700
+                                         text-xs
+                                         font-bold">
+
+                                <span class="material-symbols-outlined text-sm">
+                                    schedule
+                                </span>
+
+                                PENDING
+
+                            </span>
+
+
+
+                            <!-- CONFIRMED -->
+
+                            <span th:if="${order.status == 'CONFIRMED'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1.5
+                                         px-3 py-1.5
+                                         rounded-full
+                                         bg-green-100
+                                         text-green-700
+                                         text-xs
+                                         font-bold">
+
+                                <span class="material-symbols-outlined text-sm">
+                                    check_circle
+                                </span>
+
+                                CONFIRMED
+
+                            </span>
+
+
+
+                            <!-- CANCELLED -->
+
+                            <span th:if="${order.status == 'CANCELLED'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1.5
+                                         px-3 py-1.5
+                                         rounded-full
+                                         bg-red-100
+                                         text-red-700
+                                         text-xs
+                                         font-bold">
+
+                                <span class="material-symbols-outlined text-sm">
+                                    cancel
+                                </span>
+
+                                CANCELLED
+
+                            </span>
+
+
+
+                            <!-- OTHER STATUS -->
+
+                            <span th:if="${order.status != 'PENDING'
+                                         and order.status != 'CONFIRMED'
+                                         and order.status != 'CANCELLED'}"
+                                  class="inline-flex
+                                         items-center
+                                         gap-1.5
+                                         px-3 py-1.5
+                                         rounded-full
+                                         bg-slate-100
+                                         text-slate-600
+                                         text-xs
+                                         font-bold"
+                                  th:text="${order.status}">
+
+                                STATUS
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- DELIVERY -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5">
+
+                            <div th:if="${order.deliveryDate != null}"
+                                 class="flex items-center
+                                        gap-2">
+
+                                <span class="material-symbols-outlined
+                                             text-slate-400
+                                             text-lg">
+
+                                    local_shipping
+
+                                </span>
+
+                                <span class="text-slate-600"
+                                      th:text="${#temporals.format(
+                                          order.deliveryDate,
+                                          'yyyy-MM-dd'
+                                      )}">
+
+                                    2026-08-25
+
+                                </span>
+
+                            </div>
+
+
+                            <span th:if="${order.deliveryDate == null}"
+                                  class="text-slate-400">
+
+                                Not assigned
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- ============================================= -->
+                        <!-- ACTION -->
+                        <!-- ============================================= -->
+
+                        <td class="px-6 py-5 text-right">
+
+                            <a th:href="@{/admin/orders/{id}(id=${order.orderId})}"
+							   class="inline-flex items-center justify-center
+							          gap-2
+							          px-3 py-2
+							          rounded-xl
+							          bg-blue-50
+							          text-blue-600
+							          hover:bg-blue-100
+							          font-bold
+							          text-sm
+							          transition">
+							
+							    <span class="material-symbols-outlined text-lg">
+							        visibility
+							    </span>
+							
+							    View
+							</a>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EMPTY -->
+                    <!-- ================================================= -->
+
+                    <tr th:if="${orders == null
+                               or orders.isEmpty()}">
+
+                        <td colspan="8"
+                            class="px-6 py-20
+                                   text-center">
+
+
+                            <div class="flex flex-col
+                                        items-center
+                                        justify-center">
+
+
+                                <!-- ICON -->
+
+                                <div class="w-16 h-16
+                                            rounded-2xl
+                                            bg-slate-100
+                                            flex items-center
+                                            justify-center">
+
+                                    <span class="material-symbols-outlined
+                                                 text-slate-400
+                                                 text-3xl">
+
+                                        shopping_bag
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- TITLE -->
+
+                                <h3 class="text-lg
+                                           font-bold
+                                           mt-4">
+
+                                    <span th:if="${status == 'ALL'}">
+                                        No orders found
+                                    </span>
+
+                                    <span th:if="${status == 'PENDING'}">
+                                        No pending orders
+                                    </span>
+
+                                    <span th:if="${status == 'CONFIRMED'}">
+                                        No confirmed orders
+                                    </span>
+
+                                    <span th:if="${status == 'CANCELLED'}">
+                                        No cancelled orders
+                                    </span>
+
+                                </h3>
+
+
+                                <!-- DESCRIPTION -->
+
+                                <p class="text-sm
+                                          text-slate-500
+                                          mt-1">
+
+                                    <span th:if="${status == 'ALL'}">
+                                        There are currently no orders.
+                                    </span>
+
+                                    <span th:if="${status == 'PENDING'}">
+                                        There are currently no pending orders.
+                                    </span>
+
+                                    <span th:if="${status == 'CONFIRMED'}">
+                                        There are currently no confirmed orders.
+                                    </span>
+
+                                    <span th:if="${status == 'CANCELLED'}">
+                                        There are currently no cancelled orders.
+                                    </span>
+
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+</body>
+
+</html>

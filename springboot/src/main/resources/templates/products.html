@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html class="scroll-smooth"
+      lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- HEAD -->
+<div th:replace="~{fragments/head :: head}"></div>
+
+<body class="bg-background text-on-surface min-h-screen">
+
+<!-- NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+
+    <!-- =============================== -->
+    <!-- MAIN CONTENT -->
+    <!-- =============================== -->
+
+    <main class="flex-1 max-w-7xl mx-auto
+                 px-4 sm:px-6 lg:px-8
+                 pt-28 pb-20">
+
+        <!-- =============================== -->
+        <!-- PAGE HEADER -->
+        <!-- =============================== -->
+
+        <section class="mb-8">
+
+            <div class="flex flex-col sm:flex-row
+                        sm:items-end
+                        sm:justify-between
+                        gap-4">
+
+                <div>
+
+                    <p class="text-xs font-bold
+                              uppercase tracking-[0.18em]
+                              text-primary">
+
+                        MegaMart Marketplace
+
+                    </p>
+
+                    <h1 class="mt-2
+                               text-3xl sm:text-4xl
+                               font-black
+                               text-[#123C32]">
+
+                        Fresh Products
+
+                    </h1>
+
+                    <p class="mt-2
+                              text-sm
+                              text-on-surface-variant">
+
+                        Discover fresh products from local sellers.
+
+                    </p>
+
+                </div>
+
+                <!-- PRODUCT COUNT -->
+
+                <div class="text-sm text-on-surface-variant">
+
+                    <span
+                        th:text="${#lists.size(products) + ' products'}">
+                        0 products
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================== -->
+        <!-- CATEGORY FILTER -->
+        <!-- =============================== -->
+
+        <nav class="mb-8
+                    flex items-center gap-3
+                    overflow-x-auto
+                    pb-2
+                    hide-scrollbar">
+
+            <!-- ALL -->
+
+            <a th:href="@{/products}"
+               class="flex items-center gap-2
+                      bg-primary
+                      text-white
+                      px-5 py-2.5
+                      rounded-full
+                      font-bold
+                      text-sm
+                      whitespace-nowrap
+                      shadow-sm
+                      hover:opacity-90
+                      transition">
+
+                <span class="material-symbols-outlined text-sm">
+                    grid_view
+                </span>
+
+                All Items
+
+            </a>
+
+
+            <!-- CATEGORIES -->
+
+            <a th:each="cat : ${categories}"
+               th:href="@{/products/category/{id}(id=${cat.categoryId})}"
+
+               class="flex items-center gap-2
+                      bg-white
+                      text-on-surface-variant
+                      px-5 py-2.5
+                      rounded-full
+                      font-semibold
+                      text-sm
+                      border border-outline-variant
+                      hover:border-primary
+                      hover:text-primary
+                      transition
+                      whitespace-nowrap">
+
+                <span class="material-symbols-outlined text-sm">
+                    category
+                </span>
+
+                <span th:text="${cat.categoryName}">
+                    Category
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- =============================== -->
+        <!-- PRODUCT AREA -->
+        <!-- =============================== -->
+
+        <section>
+
+            <!-- =============================== -->
+            <!-- NO PRODUCTS -->
+            <!-- =============================== -->
+
+            <div th:if="${products == null or products.isEmpty()}"
+
+                 class="bg-white
+                        rounded-3xl
+                        border border-outline-variant
+                        shadow-sm
+                        py-20
+                        text-center">
+
+                <span class="material-symbols-outlined
+                             text-6xl
+                             text-on-surface-variant/40">
+
+                    inventory_2
+
+                </span>
+
+                <h2 class="mt-5
+                           text-xl
+                           font-bold
+                           text-[#123C32]">
+
+                    No products available
+
+                </h2>
+
+                <p class="mt-2
+                          text-sm
+                          text-on-surface-variant">
+
+                    There are no products in this category yet.
+
+                </p>
+
+            </div>
+
+
+            <!-- =============================== -->
+            <!-- PRODUCT FEED -->
+            <!-- =============================== -->
+
+            <div th:if="${products != null and !products.isEmpty()}"
+
+                 class="max-w-3xl mx-auto
+                        space-y-6">
+
+
+                <!-- =============================== -->
+                <!-- PRODUCT CARD -->
+                <!-- =============================== -->
+
+                <article th:each="product : ${products}"
+
+                         class="bg-white
+                                rounded-3xl
+                                overflow-hidden
+                                border border-outline-variant
+                                shadow-sm
+                                hover:shadow-lg
+                                transition-shadow">
+
+
+                    <!-- =============================== -->
+                    <!-- SELLER HEADER -->
+                    <!-- =============================== -->
+
+                    <div class="p-5
+                                flex items-center
+                                justify-between">
+
+                        <div>
+
+                            <!-- =============================== -->
+                            <!-- GUEST -->
+                            <!-- =============================== -->
+
+                            <div sec:authorize="!isAuthenticated()"
+                                 class="flex items-center gap-3">
+
+                                <!-- Seller Photo -->
+
+                                <div class="w-11 h-11
+                                            rounded-full
+                                            overflow-hidden
+                                            border-2 border-primary
+                                            shrink-0">
+
+                                    <img
+                                        th:if="${product.user.profilePhoto != null
+                                                and !product.user.profilePhoto.isEmpty()}"
+
+                                        th:src="${product.user.profilePhoto}"
+
+                                        th:alt="${product.user.fullName}"
+
+                                        class="w-full h-full object-cover">
+
+
+                                    <img
+                                        th:unless="${product.user.profilePhoto != null
+                                                   and !product.user.profilePhoto.isEmpty()}"
+
+                                        src="/images/default-user.png"
+
+                                        th:alt="${product.user.fullName}"
+
+                                        class="w-full h-full object-cover">
+
+                                </div>
+
+
+                                <!-- Seller Information -->
+
+                                <div>
+
+                                    <h3 class="font-bold
+                                               text-sm
+                                               text-on-surface"
+
+                                        th:text="${product.user.fullName}">
+
+                                        Seller Name
+
+                                    </h3>
+
+                                    <div class="flex items-center
+                                                gap-2
+                                                text-xs
+                                                text-on-surface-variant">
+
+                                        <span
+                                            th:text="${product.createdAt}">
+
+                                            Just now
+
+                                        </span>
+
+                                        <span>•</span>
+
+                                        <span
+                                            class="text-primary font-semibold"
+
+                                            th:text="${product.category.categoryName}">
+
+                                            Category
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =============================== -->
+                            <!-- LOGGED-IN USER -->
+                            <!-- =============================== -->
+
+                            <a sec:authorize="isAuthenticated()"
+
+                               th:href="@{/profile/user/{id}(id=${product.user.id})}"
+
+                               class="flex items-center gap-3
+                                      hover:opacity-80
+                                      transition-opacity">
+
+                                <!-- Seller Photo -->
+
+                                <div class="w-11 h-11
+                                            rounded-full
+                                            overflow-hidden
+                                            border-2 border-primary
+                                            shrink-0">
+
+                                    <img
+                                        th:if="${product.user.profilePhoto != null
+                                                and !product.user.profilePhoto.isEmpty()}"
+
+                                        th:src="${product.user.profilePhoto}"
+
+                                        th:alt="${product.user.fullName}"
+
+                                        class="w-full h-full object-cover">
+
+
+                                    <img
+                                        th:unless="${product.user.profilePhoto != null
+                                                   and !product.user.profilePhoto.isEmpty()}"
+
+                                        src="/images/default-user.png"
+
+                                        th:alt="${product.user.fullName}"
+
+                                        class="w-full h-full object-cover">
+
+                                </div>
+
+
+                                <!-- Seller Information -->
+
+                                <div>
+
+                                    <h3 class="font-bold
+                                               text-sm
+                                               text-on-surface"
+
+                                        th:text="${product.user.fullName}">
+
+                                        Seller Name
+
+                                    </h3>
+
+                                    <div class="flex items-center
+                                                gap-2
+                                                text-xs
+                                                text-on-surface-variant">
+
+                                        <span
+                                            th:text="${product.createdAt}">
+
+                                            Just now
+
+                                        </span>
+
+                                        <span>•</span>
+
+                                        <span
+                                            class="text-primary font-semibold"
+
+                                            th:text="${product.category.categoryName}">
+
+                                            Category
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- MORE -->
+
+                        <span class="material-symbols-outlined
+                                     text-on-surface-variant">
+
+                            more_horiz
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- =============================== -->
+                    <!-- PRODUCT IMAGE -->
+                    <!-- =============================== -->
+
+                    <div class="relative
+                                aspect-square
+                                bg-surface-container-low
+                                overflow-hidden">
+
+                        <img
+                            th:if="${product.images != null
+                                    and !product.images.isEmpty()}"
+
+                            th:src="${product.images[0].imageUrl}"
+
+                            th:alt="${product.productName}"
+
+                            class="w-full h-full
+                                   object-cover
+                                   hover:scale-105
+                                   transition duration-300">
+
+
+                        <!-- No Image -->
+
+                        <div
+                            th:unless="${product.images != null
+                                        and !product.images.isEmpty()}"
+
+                            class="w-full h-full
+                                   flex items-center
+                                   justify-center">
+
+                            <span class="material-symbols-outlined
+                                         text-6xl
+                                         text-on-surface-variant/30">
+
+                                image
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="absolute
+                                    top-4
+                                    left-4">
+
+                            <span
+                                class="bg-primary
+                                       text-white
+                                       px-3 py-1.5
+                                       rounded-full
+                                       text-xs
+                                       font-bold
+                                       shadow-sm"
+
+                                th:text="${product.status}">
+
+                                IN_STOCK
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =============================== -->
+                    <!-- PRODUCT INFORMATION -->
+                    <!-- =============================== -->
+
+                    <div class="p-6">
+
+                        <!-- NAME + PRICE -->
+
+                        <div class="flex
+                                    items-start
+                                    justify-between
+                                    gap-4">
+
+                            <div>
+
+                                <h2
+                                    class="text-xl
+                                           font-black
+                                           text-[#123C32]"
+
+                                    th:text="${product.productName}">
+
+                                    Product Name
+
+                                </h2>
+
+                                <p class="mt-1
+                                          text-primary
+                                          font-black
+                                          text-2xl">
+
+                                    <span
+                                        th:text="${#numbers.formatDecimal(
+                                            product.price,
+                                            0,
+                                            'COMMA',
+                                            0,
+                                            'POINT'
+                                        )}">
+
+                                        4,500
+
+                                    </span>
+
+                                    <span class="text-sm font-bold">
+
+                                        MMK /
+
+                                        <span
+                                            th:text="${product.unit}">
+
+                                            KG
+
+                                        </span>
+
+                                    </span>
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- STOCK -->
+
+                            <div class="shrink-0
+                                        bg-surface-container
+                                        px-3 py-2
+                                        rounded-xl
+                                        text-xs
+                                        font-semibold">
+
+                                <span
+                                    th:text="${product.quantity}">
+
+                                    12
+
+                                </span>
+
+                                <span
+                                    th:text="${product.unit}">
+
+                                    kg
+
+                                </span>
+
+                                left
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <p
+                            class="mt-4
+                                   text-sm
+                                   text-on-surface-variant
+                                   leading-relaxed
+                                   line-clamp-3"
+
+                            th:text="${product.description}">
+
+                            Description
+
+                        </p>
+
+
+                        <!-- =============================== -->
+                        <!-- EXTRA INFORMATION -->
+                        <!-- =============================== -->
+
+                        <div class="mt-5
+                                    flex flex-wrap
+                                    gap-2">
+
+                            <!-- ORDER TIME -->
+
+                            <div
+                                class="bg-surface-container
+                                       px-3 py-2
+                                       rounded-full
+                                       text-xs
+                                       flex items-center
+                                       gap-1.5">
+
+                                <span class="material-symbols-outlined
+                                             text-sm
+                                             text-primary">
+
+                                    schedule
+
+                                </span>
+
+                                <span
+                                    th:text="${product.orderStartTime}">
+
+                                    08:00
+
+                                </span>
+
+                                <span>-</span>
+
+                                <span
+                                    th:text="${product.orderEndTime}">
+
+                                    18:00
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- LOCATION -->
+
+                            <div
+                                class="bg-surface-container
+                                       px-3 py-2
+                                       rounded-full
+                                       text-xs
+                                       flex items-center
+                                       gap-1.5">
+
+                                <span class="material-symbols-outlined
+                                             text-sm
+                                             text-primary">
+
+                                    location_on
+
+                                </span>
+
+                                <span
+                                    th:text="${product.shopLocation}">
+
+                                    Taunggyi
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =============================== -->
+                        <!-- ACTIONS -->
+                        <!-- =============================== -->
+
+                        <div class="mt-6 pt-5
+						            border-t border-outline-variant
+						            flex flex-col sm:flex-row gap-3">
+						
+						    <!-- VIEW PRODUCT -->
+						    <a
+						        th:href="@{/products/{id}(id=${product.productId})}"
+						        class="flex-1
+						               bg-primary
+						               text-white
+						               py-3
+						               rounded-xl
+						               font-bold
+						               flex items-center
+						               justify-center
+						               gap-2
+						               hover:opacity-90
+						               transition">
+						
+						        <span class="material-symbols-outlined">
+						            visibility
+						        </span>
+						
+						        View
+						    </a>
+						
+						
+						    <!-- ADD TO CART -->
+						    <button
+						        type="button"
+						        th:data-product-id="${product.productId}"
+						        onclick="addToCart(this)"
+						        class="flex-1
+						               bg-primary
+						               text-white
+						               py-3
+						               rounded-xl
+						               font-bold
+						               flex items-center
+						               justify-center
+						               gap-2
+						               hover:opacity-90
+						               transition">
+						
+						        <span class="material-symbols-outlined">
+						            shopping_cart
+						        </span>
+						
+						        Add to Cart
+						    </button>
+						
+						
+						    <!-- VIEW LOCATION -->
+						    <a
+						        th:if="${product.shopLocation != null
+						                and !product.shopLocation.isEmpty()}"
+						        th:href="@{/products/location/{id}(id=${product.productId})}"
+						        class="flex-1
+						               py-3
+						               rounded-xl
+						               border border-primary
+						               text-primary
+						               font-bold
+						               flex items-center
+						               justify-center
+						               gap-2
+						               hover:bg-primary
+						               hover:text-white
+						               transition">
+						
+						        <span class="material-symbols-outlined">
+						            location_on
+						        </span>
+						
+						        View Location
+						    </a>
+						
+						</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- ===================================== -->
+<!-- ADD TO CART JAVASCRIPT -->
+<!-- ===================================== -->
+
+<script>
+
+function addToCart(button) {
+
+    const productId =
+        button.getAttribute("data-product-id");
+
+    const csrfToken =
+        document.querySelector(
+            'meta[name="_csrf"]'
+        ).content;
+
+    const csrfHeader =
+        document.querySelector(
+            'meta[name="_csrf_header"]'
+        ).content;
+
+
+    fetch('/cart/add', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json',
+            [csrfHeader]: csrfToken
+        },
+
+        body: JSON.stringify({
+            productId: productId
+        })
+
+    })
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Failed to add product");
+        }
+
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        const cartCount =
+            document.getElementById("cart-count");
+
+        if (cartCount) {
+
+            cartCount.innerText =
+                data.cartCount;
+
+        }
+
+        showCartToast(
+            "Added to cart successfully"
+        );
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+
+    });
+
+}
+
+
+function showCartToast(message) {
+
+    const toast =
+        document.getElementById("cart-toast");
+
+    toast.querySelector("p").innerText =
+        message;
+
+    toast.classList.remove("hidden");
+
+    toast.classList.add("flex");
+
+
+    setTimeout(() => {
+
+        toast.classList.add("hidden");
+
+        toast.classList.remove("flex");
+
+    }, 2000);
+
+}
+
+</script>
+
+
+<!-- ===================================== -->
+<!-- CART SUCCESS POPUP -->
+<!-- ===================================== -->
+
+<div
+    id="cart-toast"
+
+    class="fixed
+           inset-0
+           hidden
+           items-center
+           justify-center
+           bg-black/40
+           z-50
+           px-4">
+
+    <div
+        class="bg-white
+               rounded-3xl
+               shadow-2xl
+               w-full
+               max-w-sm
+               p-8
+               text-center">
+
+        <div
+            class="w-16 h-16
+                   mx-auto
+                   rounded-full
+                   bg-green-50
+                   flex items-center
+                   justify-center">
+
+            <span
+                class="material-symbols-outlined
+                       text-green-600
+                       text-4xl">
+
+                check_circle
+
+            </span>
+
+        </div>
+
+        <h2
+            class="text-2xl
+                   font-black
+                   text-[#123C32]
+                   mt-5">
+
+            Added to Cart!
+
+        </h2>
+
+        <p
+            class="text-sm
+                   text-on-surface-variant
+                   mt-2">
+
+            Product has been added successfully.
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
